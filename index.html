@@ -622,7 +622,7 @@
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              貼上已部署為「網頁應用程式 (Web App)」嘅 Google Apps Script 網址，儲存後每次重新整理頁面亦會自動同步最新 Google Sheet 數據。
+              可於程式碼 <code class="bg-slate-100 px-1 py-0.5 rounded">DEFAULT_GOOGLE_SHEET_WEBAPP_URL</code> 預設寫入 Google Apps Script（<code>/exec</code>）網址，令其他電腦開頁自動連上；亦可在下方即時覆蓋測試或清除。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -671,7 +671,7 @@
             點樣喺 Google Sheet 開一個最簡單嘅唯讀接駁 API？（Apps Script 範本）
           </summary>
           <p class="mt-2 text-slate-600 leading-relaxed">
-            喺 Google Sheet 開 <strong>擴充功能 &gt; Apps Script</strong>，貼上以下簡短程式，再按 <strong>部署 &gt; 新增部署作業 &gt; 網頁應用程式</strong>（存取權選「所有人」），複製取得嘅 <code>/exec</code> 網址貼去上面即可：
+            喺 Google Sheet 開 <strong>擴充功能 &gt; Apps Script</strong>，貼上以下簡短程式，再按 <strong>部署 &gt; 新增部署作業 &gt; 網頁應用程式</strong>（存取權選「所有人」），複製取得嘅 <code>/exec</code> 網址貼去上面或寫入 <code class="bg-white px-1 py-0.5 rounded">DEFAULT_GOOGLE_SHEET_WEBAPP_URL</code> 即可：
           </p>
           <pre class="mt-2 bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto font-mono text-[11px] leading-relaxed">function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -806,6 +806,7 @@
 S01,陳梓軒,M,4A,S4,20100412,,中一上學期,23/24年度,FALSE,162.5,50.0,35,14,180,9,5.5,16:55,1860
 S01,陳梓軒,M,4A,S4,20100412,,上學期,26/27年度,TRUE,173.0,60.5,56,34,224,21,13.5,14:06,
 S02,林家晴,F,2B,S2,20120823,,中一上學期,25/26年度,FALSE,156.0,45.5,31,9,156,7,16.0,18:25,1620
+S02,林家晴,F,2B,S2,20120823,,上學期,26/27年度,TRUE,159.0,48.0,39,15,170,11,20.5,17:12,
 S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,12,176,8,7.5,17:08,1790</pre>
           </div>
 
@@ -826,6 +827,9 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       username: 'pe_staff',
       password: '91720000'
     };
+
+    // 預設寫入嘅 Google Apps Script Web App 網址（填入以 /exec 結尾嘅部署網址，令其他電腦開頁自動連上）
+    const DEFAULT_GOOGLE_SHEET_WEBAPP_URL = '';
 
     // 體能與身體組成項目設定
     const METRICS = [
@@ -1004,14 +1008,39 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
     let pePassRateChartInstance = null;
     let peBmiDistChartInstance = null;
     const GS_URL_STORAGE_KEY = 'blmc_pe_gs_webapp_url';
+    const GS_URL_CLEARED_KEY = 'blmc_pe_gs_webapp_url_cleared';
+
+    function getDefaultGoogleSheetUrl() {
+      const cleaned = String(DEFAULT_GOOGLE_SHEET_WEBAPP_URL || '').trim();
+      return cleaned || '';
+    }
 
     function getSavedGoogleSheetUrl() {
-      try { return localStorage.getItem(GS_URL_STORAGE_KEY) || ''; } catch (err) { return ''; }
-    }
-    function saveGoogleSheetUrl(url) {
+      const defaultUrl = getDefaultGoogleSheetUrl();
       try {
-        if (url) localStorage.setItem(GS_URL_STORAGE_KEY, url);
-        else localStorage.removeItem(GS_URL_STORAGE_KEY);
+        const customUrl = (localStorage.getItem(GS_URL_STORAGE_KEY) || '').trim();
+        if (customUrl) return customUrl;
+        const wasCleared = localStorage.getItem(GS_URL_CLEARED_KEY) === '1';
+        if (wasCleared) return '';
+      } catch (err) {}
+      return defaultUrl;
+    }
+
+    function saveGoogleSheetUrl(url) {
+      const cleaned = String(url || '').trim();
+      const defaultUrl = getDefaultGoogleSheetUrl();
+      try {
+        if (!cleaned) {
+          localStorage.removeItem(GS_URL_STORAGE_KEY);
+          if (defaultUrl) localStorage.setItem(GS_URL_CLEARED_KEY, '1');
+        } else {
+          localStorage.removeItem(GS_URL_CLEARED_KEY);
+          if (defaultUrl && cleaned === defaultUrl) {
+            localStorage.removeItem(GS_URL_STORAGE_KEY);
+          } else {
+            localStorage.setItem(GS_URL_STORAGE_KEY, cleaned);
+          }
+        }
       } catch (err) {}
     }
 
@@ -1832,7 +1861,9 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       if (gsUrlInput && savedUrl) {
         gsUrlInput.value = savedUrl;
         if (gsBadge) {
-          gsBadge.textContent = '已儲存 Google Sheet 網址';
+          gsBadge.textContent = getDefaultGoogleSheetUrl() && savedUrl === getDefaultGoogleSheetUrl()
+            ? '已設定預設 Google Sheet'
+            : '已儲存 Google Sheet 網址';
           gsBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200';
         }
       }
