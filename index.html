@@ -829,7 +829,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
     };
 
     // 預設寫入嘅 Google Apps Script Web App 網址（填入以 /exec 結尾嘅部署網址，令其他電腦開頁自動連上）
-    const DEFAULT_GOOGLE_SHEET_WEBAPP_URL = '';
+    const DEFAULT_GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxw7Xnc-ZdpDnePPwVX3u8s9QkZkbTv3r4QhuizmSH0meq22RtYwgBA4v6dx5DUiyeCDg/exec';
 
     // 體能與身體組成項目設定
     const METRICS = [
@@ -1129,6 +1129,12 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       if (!appData.students.some((s) => s.id === loggedInStudentId)) loggedInStudentId = null;
     }
 
+    // 公開榜單（本學年龍虎榜 Top 20 與歷屆學校紀錄 Top 20）毋須登入任何學生或老師戶口即可顯示
+    function renderPublicLeaderboards() {
+      renderCurrentTop20();
+      renderSchoolRecord();
+    }
+
     function fetchGoogleSheetViaJsonp(baseUrl, timeoutMs = 10000) {
       return new Promise((resolve, reject) => {
         const cbName = `blmcGsCallback_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
@@ -1191,8 +1197,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         populateStudentAndMetricSelects();
         populateTeacherStudentSelects();
         renderPersonalView();
-        renderCurrentTop20();
-        renderSchoolRecord();
+        renderPublicLeaderboards();
         if (isPeStaffLoggedIn) renderPeMonitoring();
         if (badgeEl) {
           badgeEl.textContent = '已同步 Google Sheet';
@@ -1514,7 +1519,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         document.getElementById(id).addEventListener('change', renderCurrentTop20);
       });
     }
-
+    // 確保本學年龍虎榜 Top 20 不受登入狀態限制，直接由現有資料／Google Sheet 同步資料計算
     function renderCurrentTop20() {
       const metricKey = document.getElementById('currentEventSelect').value;
       const gender = document.getElementById('currentGenderSelect').value;
@@ -1593,7 +1598,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       document.getElementById('srGenderSelect').addEventListener('change', renderSchoolRecord);
     }
 
-    // 歷屆學校紀錄：每位同學只保留歷屆最佳一次紀錄，之後排前 20 名
+    // 歷屆學校紀錄：毋須登入即可檢視，每位同學只保留歷屆最佳一次紀錄，之後排前 20 名
     function renderSchoolRecord() {
       const metricKey = document.getElementById('srEventSelect').value;
       const gender = document.getElementById('srGenderSelect').value;
@@ -1934,8 +1939,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         populateStudentAndMetricSelects();
         populateTeacherStudentSelects();
         renderPersonalView();
-        renderCurrentTop20();
-        renderSchoolRecord();
+        renderPublicLeaderboards();
         if (isPeStaffLoggedIn) renderPeMonitoring();
         showToast('已還原預設樣本數據');
       });
@@ -2027,8 +2031,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       });
 
       renderPersonalView();
-      renderCurrentTop20();
-      renderSchoolRecord();
+      renderPublicLeaderboards();
 
       if (getSavedGoogleSheetUrl()) {
         syncFromGoogleSheet({ silent: true });
