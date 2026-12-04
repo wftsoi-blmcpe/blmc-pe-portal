@@ -1794,6 +1794,27 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         const yrRows = allRows.filter((x) => x.academicYear === yr);
         const yrBmis = yrRows.map((x) => x.bmi).filter((b) => b !== null && !Number.isNaN(b));
         const yrAvgBmi = yrBmis.length ? (yrBmis.reduce((a, b) => a + b, 0) / yrBmis.length).toFixed(1) : '—';
+        const yrCats = { underweight: 0, normal: 0, overweight: 0, obese: 0 };
+        yrBmis.forEach((b) => { const c = classifyBmi(b); if (c) yrCats[c] += 1; });
+        const yrBmiTotal = yrBmis.length || 1;
+        const yrNormalStr = yrBmis.length ? `${Math.round((yrCats.normal / yrBmiTotal) * 100)}%` : '—';
+        const yrHighStr = yrBmis.length ? `${Math.round(((yrCats.overweight + yrCats.obese) / yrBmiTotal) * 100)}%` : '—';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${yr}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${yrAvgBmi === '—' ? '—' : `${yrAvgBmi} kg/m²`}</td>
+            <td class="px-4 py-3 text-right font-medium text-emerald-700 whitespace-nowrap">${yrNormalStr}</td>
+            <td class="px-4 py-3 text-right font-medium text-amber-700 whitespace-nowrap">${yrHighStr}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'situp')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'pushup')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'broadJump')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'shingMunRunSec')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     // 篩選本學年有測試紀錄嘅學生，供老師測試下拉選單使用
     function getCurrentYearStudents() {
       const currentYearLabel = String(appData.currentAcademicYear || '26/27年度').trim();
