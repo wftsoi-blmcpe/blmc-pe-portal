@@ -291,13 +291,6 @@
           <div id="loggedInControls" class="hidden flex flex-wrap items-center gap-2">
             <button
               type="button"
-              id="openChangePwBtn"
-              class="px-3.5 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-semibold transition-colors"
-            >
-              更改密碼（8位數字）
-            </button>
-            <button
-              type="button"
               id="studentLogoutBtn"
               class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors"
             >
@@ -342,48 +335,6 @@
         <div id="loginPrivacyNotice" class="text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
           私隱保障：同學一打開網站只會見到個人登入、本學年龍虎榜及歷屆學校紀錄。如需老師協助測試某位同學版面，可按右上角「PE 同事登入」進入後台。
         </div>
-
-        <form id="changePasswordForm" class="hidden pt-3 border-t border-slate-100 bg-slate-50/80 rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">更改個人密碼</h3>
-              <p class="text-xs text-slate-500">新密碼必須剛好為 <strong>8 個數字</strong>（0–9），例如 <code class="bg-white px-1 py-0.5 rounded">20260901</code>。</p>
-            </div>
-            <button type="button" id="cancelChangePwBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-800">取消</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-            <div>
-              <label for="currentPwInput" class="block text-xs font-medium text-slate-700 mb-1">現時密碼</label>
-              <input
-                id="currentPwInput"
-                type="password"
-                required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label for="newPwInput" class="block text-xs font-medium text-slate-700 mb-1">新密碼（8 個數字）</label>
-              <input
-                id="newPwInput"
-                type="password"
-                inputmode="numeric"
-                maxlength="8"
-                pattern="\d{8}"
-                required
-                placeholder="輸入 8 位數字"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 tabular-nums focus:border-brand-600 focus:outline-none"
-              />
-            </div>
-            <div>
-              <button
-                type="submit"
-                class="w-full px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors"
-              >
-                確認更改密碼
-              </button>
-            </div>
-          </div>
-        </form>
 
         <div id="studentProfileBanner" class="hidden pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
         </div>
@@ -1355,7 +1306,6 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       const loginForm = document.getElementById('studentLoginForm');
       const loginPrivacyNotice = document.getElementById('loginPrivacyNotice');
       const loggedInControls = document.getElementById('loggedInControls');
-      const changePwForm = document.getElementById('changePasswordForm');
       const profileBanner = document.getElementById('studentProfileBanner');
       const lockedPrompt = document.getElementById('personalLockedPrompt');
       const authContent = document.getElementById('personalAuthenticatedContent');
@@ -1369,7 +1319,6 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         if (loginForm) loginForm.classList.remove('hidden');
         if (loginPrivacyNotice) loginPrivacyNotice.classList.remove('hidden');
         if (loggedInControls) loggedInControls.classList.add('hidden');
-        if (changePwForm) changePwForm.classList.add('hidden');
         if (profileBanner) profileBanner.classList.add('hidden');
         if (lockedPrompt) lockedPrompt.classList.remove('hidden');
         if (authContent) authContent.classList.add('hidden');
@@ -1845,38 +1794,34 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         const yrRows = allRows.filter((x) => x.academicYear === yr);
         const yrBmis = yrRows.map((x) => x.bmi).filter((b) => b !== null && !Number.isNaN(b));
         const yrAvgBmi = yrBmis.length ? (yrBmis.reduce((a, b) => a + b, 0) / yrBmis.length).toFixed(1) : '—';
-        let yrNorm = 0;
-        let yrHigh = 0;
-        yrBmis.forEach((b) => {
-          const cat = classifyBmi(b);
-          if (cat === 'normal') yrNorm += 1;
-          if (cat === 'overweight' || cat === 'obese') yrHigh += 1;
-        });
-        return `
-          <tr class="hover:bg-slate-50/80 transition-colors">
-            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${yr}</td>
-            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${yrAvgBmi}</td>
-            <td class="px-4 py-3 text-right text-emerald-700 font-medium whitespace-nowrap">${yrBmis.length ? `${Math.round((yrNorm / yrBmis.length) * 100)}%` : '—'}</td>
-            <td class="px-4 py-3 text-right text-amber-700 font-medium whitespace-nowrap">${yrBmis.length ? `${Math.round((yrHigh / yrBmis.length) * 100)}%` : '—'}</td>
-            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'situp')}</td>
-            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'pushup')}</td>
-            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'broadJump')}</td>
-            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'shingMunRunSec')}</td>
-          </tr>
-        `;
-      }).join('');
+    // 篩選本學年有測試紀錄嘅學生，供老師測試下拉選單使用
+    function getCurrentYearStudents() {
+      const currentYearLabel = String(appData.currentAcademicYear || '26/27年度').trim();
+      return appData.students.filter((s) =>
+        Array.isArray(s.records) &&
+        s.records.some((r) => {
+          const recYear = String(r.academicYear || '').trim();
+          return Boolean(r.isCurrentYear) || (currentYearLabel && recYear === currentYearLabel);
+        })
+      );
     }
 
     function populateTeacherStudentSelects() {
       const addSel = document.getElementById('addStudentSelect');
+      const currentYearStudents = getCurrentYearStudents();
+      const selectableStudents = currentYearStudents.length > 0 ? currentYearStudents : appData.students;
       if (addSel) {
-        addSel.innerHTML = appData.students.map((s) => `<option value="${s.id}">${s.name}（${s.className}）</option>`).join('');
+        addSel.innerHTML = selectableStudents.map((s) => `<option value="${s.id}">${s.name}（${s.className}）</option>`).join('');
       }
       const previewSel = document.getElementById('teacherPreviewStudentSelect');
       if (previewSel) {
         const prev = previewSel.value;
-        previewSel.innerHTML = appData.students.map((s) => `<option value="${s.id}">${s.id} · ${s.name}（${s.className}）</option>`).join('');
-        if (appData.students.some((s) => s.id === prev)) previewSel.value = prev;
+        if (currentYearStudents.length === 0) {
+          previewSel.innerHTML = `<option value="">（暫無本學年學生紀錄）</option>`;
+        } else {
+          previewSel.innerHTML = currentYearStudents.map((s) => `<option value="${s.id}">${s.id} · ${s.name}（${s.className}）</option>`).join('');
+          if (currentYearStudents.some((s) => s.id === prev)) previewSel.value = prev;
+        }
       }
     }
 
@@ -1885,6 +1830,10 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
 
       document.getElementById('teacherPreviewStudentBtn').addEventListener('click', () => {
         const sid = document.getElementById('teacherPreviewStudentSelect').value;
+        if (!sid) {
+          showToast('目前暫無本學年學生可供預覽');
+          return;
+        }
         const student = appData.students.find((s) => s.id === sid);
         if (!student) return;
         loggedInStudentId = student.id;
@@ -2012,35 +1961,8 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
 
       document.getElementById('studentLogoutBtn').addEventListener('click', () => {
         loggedInStudentId = null;
-        document.getElementById('changePasswordForm').classList.add('hidden');
         renderPersonalView();
         showToast('已登出學生個人戶口');
-      });
-
-      document.getElementById('openChangePwBtn').addEventListener('click', () => {
-        const pwForm = document.getElementById('changePasswordForm');
-        pwForm.classList.toggle('hidden');
-        document.getElementById('currentPwInput').value = '';
-        document.getElementById('newPwInput').value = '';
-      });
-
-      document.getElementById('cancelChangePwBtn').addEventListener('click', () => {
-        document.getElementById('changePasswordForm').classList.add('hidden');
-      });
-
-      document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const student = appData.students.find((s) => s.id === loggedInStudentId);
-        if (!student) return;
-        const currentPw = document.getElementById('currentPwInput').value.trim();
-        const newPw = document.getElementById('newPwInput').value.trim();
-        if (currentPw !== getStudentPassword(student)) { showToast('現時密碼不正確，未能更改密碼'); return; }
-        if (!/^\d{8}$/.test(newPw)) { showToast('新密碼必須為剛好 8 個數字（0–9）'); return; }
-        student.password = newPw;
-        document.getElementById('changePasswordForm').classList.add('hidden');
-        document.getElementById('currentPwInput').value = '';
-        document.getElementById('newPwInput').value = '';
-        showToast('已成功更改密碼（8 位數字）');
       });
 
       document.getElementById('metricSelect').addEventListener('change', (e) => {
