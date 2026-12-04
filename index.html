@@ -128,7 +128,7 @@
           />
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-          <div>預設測試密碼：<code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-semibold">blmcpe2627</code>（可在程式碼 <code class="bg-white px-1 py-0.5 rounded">STAFF_CREDENTIALS</code> 修改）。</div>
+          <div>PE 科共用帳號：<code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-semibold">pe_staff</code>（可在程式碼 <code class="bg-white px-1 py-0.5 rounded">STAFF_CREDENTIALS</code> 修改）。</div>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" id="cancelStaffModalBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
@@ -142,12 +142,15 @@
     </div>
   </div>
 
-  <!-- 主導覽分頁（學生預設先入個人體能紀錄；PE 同事登入後才顯示 PE 同事監察及老師工具） -->
+  <!-- 主導覽分頁（個人體能紀錄右邊設有體能評分參照；PE 同事登入後才顯示 PE 同事監察及老師工具） -->
   <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center gap-2 overflow-x-auto py-2.5">
         <button type="button" data-tab="personal" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-700 text-white shadow-xs transition-all">
           個人體能紀錄
+        </button>
+        <button type="button" data-tab="scoring-reference" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+          體能評分參照
         </button>
         <button type="button" data-tab="current-top20" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
           本學年龍虎榜 (Top 20)
@@ -181,7 +184,7 @@
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              追蹤近 5 學年（22/23 至 26/27 年度）學生 BMI 分布變化及按校本評分標準（2627 PE Score 1st term）計算之各體能項目達標率（只供老師參考，學生端不顯示）。
+              追蹤近 5 學年（22/23 至 26/27 年度）學生 BMI 分布變化及按 1–10 分查表（中一至中四達標 5 分、中五至中六達標 4 分）計算之各體能項目達標率（只供老師參考，學生端不顯示）。
             </p>
           </div>
 
@@ -226,7 +229,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-slate-900">近 5 學年體能項目達標率（及格率）走勢</h3>
-                <p class="text-xs text-slate-500">按校本評分標準（2627 PE Score 1st term）計算 · 僅供老師參考</p>
+                <p class="text-xs text-slate-500">按查表分級達標標準（S1–S4：5分；S5–S6：4分）計算 · 僅供老師參考</p>
               </div>
               <select
                 id="pePassMetricSelect"
@@ -307,7 +310,7 @@
               type="text"
               autocomplete="username"
               required
-              placeholder="輸入你的學生編號（例如 y2123451）"
+              placeholder="輸入你的學生編號（例如 g2123451）"
               class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
             />
           </div>
@@ -333,7 +336,7 @@
         </form>
 
         <div id="loginPrivacyNotice" class="text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-          私隱保障：同學一打開網站只會見到個人登入、本學年龍虎榜及歷屆學校紀錄。如需老師協助測試某位同學版面，可按右上角「PE 同事登入」進入後台。
+          私隱保障：同學一打開網站只會見到個人登入、體能評分參照、本學年龍虎榜及歷屆學校紀錄。如需老師協助測試某位同學版面，可按右上角「PE 同事登入」進入後台。
         </div>
 
         <div id="studentProfileBanner" class="hidden pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
@@ -401,9 +404,74 @@
                 </tr>
               </thead>
               <tbody id="personalHistoryTableBody" class="divide-y divide-slate-100 bg-white tabular-nums">
-              </tbody>
-            </table>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2B: 體能評分參照 (1-10分查表)                             -->
+    <!-- ========================================================= -->
+    <section id="tab-scoring-reference" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">本學年體能評分參照（1–10分）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              26/27年度各體能項目 1 分至 10 分查表對照（中一至中四達標為 5 分；中五至中六達標為 4 分；未提供數據項目顯示「—」）。
+            </p>
           </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="refGenderSelect" class="block text-xs font-medium text-slate-600 mb-1">性別組別</label>
+              <select
+                id="refGenderSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="M">男生組 (M)</option>
+                <option value="F">女生組 (F)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="refFormSelect" class="block text-xs font-medium text-slate-600 mb-1">級別</label>
+              <select
+                id="refFormSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="S1">中一 (S1)</option>
+                <option value="S2">中二 (S2)</option>
+                <option value="S3">中三 (S3)</option>
+                <option value="S4">中四 (S4)</option>
+                <option value="S5">中五 (S5)</option>
+                <option value="S6">中六 (S6)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="px-3.5 py-3 text-left whitespace-nowrap">體能項目</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">1分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">2分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">3分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">4分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">5分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">6分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">7分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">8分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">9分</th>
+                <th scope="col" class="px-3 py-3 text-right whitespace-nowrap">10分</th>
+              </tr>
+            </thead>
+            <tbody id="scoringReferenceTableBody" class="divide-y divide-slate-100 bg-white tabular-nums">
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -764,7 +832,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
 
           <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200/70 text-xs text-slate-700 space-y-1">
             <p class="font-semibold text-brand-900">PE 科共用登入設定（可按需修改）：</p>
-            <p>預設共用帳號：<code class="bg-white px-1 py-0.5 rounded">pe_staff</code> · 預設密碼：<code class="bg-white px-1 py-0.5 rounded">blmcpe2627</code>（位於 <code class="bg-white px-1 py-0.5 rounded">STAFF_CREDENTIALS</code>）。</p>
+            <p>共用帳號：<code class="bg-white px-1 py-0.5 rounded">pe_staff</code>（位於 <code class="bg-white px-1 py-0.5 rounded">STAFF_CREDENTIALS</code>）。</p>
           </div>
         </div>
       </div>
@@ -774,7 +842,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <script>
-    // PE 科同事共用登入憑證（上線前建議修改 password）
+    // PE 科同事共用登入憑證（可按需於 STAFF_CREDENTIALS 修改）
     const STAFF_CREDENTIALS = {
       username: 'pe_staff',
       password: '91720000'
@@ -797,11 +865,269 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       { key: 'run9Min', label: '9分鐘跑（中一上學期）', unit: 'm', higherIsBetter: true, color: '#0284c7', bgFill: 'rgba(2, 132, 199, 0.12)' }
     ];
 
-    // 校本達標門檻（只供 PE 同事監察儀表板參考，不向學生顯示）
-    const SCHOOL_FITNESS_STANDARDS = {
-      M: { situp: 35, pushup: 15, broadJump: 180, inclinePullup: 10, sitReach: 5, shingMunRunSec: 1050, run9Min: 1750 },
-      F: { situp: 28, pushup: 8, broadJump: 150, inclinePullup: 6, sitReach: 12, shingMunRunSec: 1140, run9Min: 1550 }
+    // 建立空白 1–10 分級別查表（未有提供嘅數據留空 null，不作自行推算）
+    function createEmptyFormScoreTable() {
+      return {
+        pushup: Array(10).fill(null),
+        situp: Array(10).fill(null),
+        sitReach: Array(10).fill(null),
+        run9Min: Array(10).fill(null),
+        shingMunRunSec: Array(10).fill(null),
+        broadJump: Array(10).fill(null),
+        inclinePullup: Array(10).fill(null)
+      };
+    }
+
+    // 校本 1–10 分查表（只填入你提供嘅 boys 同 girls 數據，未提供留空，不作推算）
+    const FITNESS_SCORE_LOOKUP_TABLE = {
+      M: {
+        S1: {
+          pushup: [1, 2, 4, 6, 8, 10, 12, 15, 18, 20],
+          situp: [10, 13, 17, 21, 25, 29, 34, 39, 45, 50],
+          sitReach: ['<11', 13, 15, 17, 20, 24, 28, 31, 35, 38],
+          run9Min: [0, 1220, 1260, 1300, 1370, 1430, 1500, 1580, 1700, '>1810'],
+          shingMunRunSec: ['>1900', '1745-1900', '1645-1744', '1545-1644', '1445-1544', '1345-1444', '1230-1344', '1130-1229', '1100-1129', '<1100'],
+          broadJump: [130, 140, 150, 155, 160, 170, 180, 190, 205, 220],
+          inclinePullup: [1, 2, 3, 5, 7, 10, 13, 17, 21, 25]
+        },
+        S2: {
+          pushup: [2, 4, 7, 10, 12, 14, 16, 19, 22, 25],
+          situp: [15, 18, 21, 24, 28, 33, 38, 43, 49, 55],
+          sitReach: ['<11', 14, 16, 19, 22, 26, 30, 33, 36, 39],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>1830', '1730-1830', '1630-1729', '1530-1629', '1430-1529', '1315-1429', '1145-1314', '1100-1144', '1030-1059', '<1030'],
+          broadJump: [140, 146, 152, 158, 165, 175, 185, 195, 212, 230],
+          inclinePullup: [2, 4, 6, 8, 10, 13, 16, 20, 24, 28]
+        },
+        S3: {
+          pushup: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30],
+          situp: [18, 21, 24, 27, 31, 35, 40, 45, 51, 58],
+          sitReach: ['<12', 14, 16, 19, 22, 25, 29, 33, 36, 40],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>1815', '1745-1815', '1630-1744', '1500-1559', '1400-1459', '1245-1359', '1130-1244', '1045-1129', '1000-1044', '<1000'],
+          broadJump: [145, 151, 158, 165, 172, 182, 195, 210, 225, 240],
+          inclinePullup: [3, 5, 8, 10, 13, 16, 19, 22, 26, 30]
+        },
+        S4: {
+          pushup: [5, 9, 15, 20, 25, 27, 31, 34, 37, 40],
+          situp: [20, 26, 29, 34, 39, 41, 45, 49, 55, 60],
+          sitReach: ['<12', 14, 17, 20, 23, 27, 31, 35, 38, 42],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>1730', '1600-1730', '1445-1559', '1415-1444', '1345-1414', '1230-1344', '1115-1229', '1030-1114', '1000-1029', '<1000'],
+          broadJump: [145, 152, 160, 167, 175, 190, 205, 220, 235, 250],
+          inclinePullup: [4, 6, 9, 12, 15, 18, 21, 25, 28, 32]
+        },
+        S5: {
+          pushup: [5, 11, 16, 23, 26, 29, 34, 38, 42, 45],
+          situp: [20, 26, 29, 34, 39, 41, 45, 49, 55, 60],
+          sitReach: ['<12', 12, 17, 25, 27, 30, 34, 37, 39, 42],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>1730', '1600-1730', '1445-1559', '1415-1444', '1345-1414', '1230-1344', '1115-1229', '1030-1114', '1000-1029', '<1000'],
+          broadJump: [145, 153, 161, 170, 178, 192, 208, 225, 242, 260],
+          inclinePullup: [4, 7, 10, 13, 17, 20, 23, 27, 31, 35]
+        },
+        S6: {
+          pushup: [5, 11, 16, 23, 26, 29, 34, 38, 42, 45],
+          situp: [20, 26, 29, 34, 39, 41, 45, 49, 55, 60],
+          sitReach: ['<12', 12, 17, 25, 27, 30, 34, 37, 39, 42],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>1730', '1600-1730', '1445-1559', '1415-1444', '1345-1414', '1230-1344', '1115-1229', '1030-1114', '1000-1029', '<1000'],
+          broadJump: Array(10).fill(null),
+          inclinePullup: Array(10).fill(null)
+        }
+      },
+      F: {
+        S1: {
+          pushup: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+          situp: [15, 20, 25, 30, 35, 40, 45, 50, 55, 56],
+          sitReach: [10, 15, 20, 25, 30, 35, 40, 45, 50, 51],
+          run9Min: ['<1050', '1051-1200', '1201-1250', '1251-1300', '1301-1350', '1351-1400', '1401-1450', '1451-1500', '1501-1550', '>1551'],
+          shingMunRunSec: ['>2101', '2001-2100', '1901-2000', '1801-1900', '1701-1800', '1601-1700', '1501-1600', '1401-1500', '1301-1400', '<1300'],
+          broadJump: [95, 100, 105, 110, 115, 120, 125, 130, 135, 140],
+          inclinePullup: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        },
+        S2: {
+          pushup: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+          situp: [15, 20, 25, 30, 35, 40, 45, 50, 55, 56],
+          sitReach: [10, 15, 20, 25, 30, 35, 40, 45, 50, 51],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>2101', '2001-2100', '1901-2000', '1801-1900', '1701-1800', '1601-1700', '1501-1600', '1401-1500', '1301-1400', '<1300'],
+          broadJump: [95, 100, 105, 110, 115, 120, 125, 130, 135, 140],
+          inclinePullup: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        },
+        S3: {
+          pushup: [7, 9, 11, 13, 15, 17, 19, 21, 23, 25],
+          situp: [10, 11, 16, 21, 26, 31, 36, 41, 46, 51],
+          sitReach: [10, 15, 20, 25, 30, 35, 40, 45, 50, 51],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>2001', '1901-2000', '1801-1900', '1701-1800', '1601-1700', '1501-1600', '1401-1500', '1301-1400', '1201-1300', '<1200'],
+          broadJump: [110, 115, 120, 125, 130, 135, 140, 145, 150, 155],
+          inclinePullup: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
+        },
+        S4: {
+          pushup: [7, 9, 11, 13, 15, 17, 19, 21, 23, 25],
+          situp: [10, 11, 16, 21, 26, 31, 36, 41, 46, 51],
+          sitReach: [6, 11, 16, 21, 26, 31, 36, 41, 46, 51],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>2001', '1901-2000', '1801-1900', '1701-1800', '1601-1700', '1501-1600', '1401-1500', '1301-1400', '1201-1300', '<1200'],
+          broadJump: [110, 115, 120, 125, 130, 135, 140, 145, 150, 155],
+          inclinePullup: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
+        },
+        S5: {
+          pushup: [7, 9, 11, 13, 15, 17, 19, 21, 23, 25],
+          situp: [13, 14, 17, 21, 24, 27, 30, 35, 36, 41],
+          sitReach: [6, 11, 16, 21, 26, 31, 36, 41, 46, 51],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>2001', '1901-2000', '1801-1900', '1701-1800', '1601-1700', '1501-1600', '1401-1500', '1301-1400', '1201-1300', '<1200'],
+          broadJump: [110, 115, 120, 125, 130, 135, 140, 145, 150, 155],
+          inclinePullup: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+        },
+        S6: {
+          pushup: [7, 9, 11, 13, 15, 17, 19, 21, 23, 25],
+          situp: [13, 14, 17, 21, 24, 27, 30, 35, 36, 41],
+          sitReach: [6, 11, 16, 21, 26, 31, 36, 41, 46, 51],
+          run9Min: Array(10).fill(null),
+          shingMunRunSec: ['>2001', '1901-2000', '1801-1900', '1701-1800', '1601-1700', '1501-1600', '1401-1500', '1301-1400', '1201-1300', '<1200'],
+          broadJump: [110, 115, 120, 125, 130, 135, 140, 145, 150, 155],
+          inclinePullup: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+        }
+      }
     };
+
+    // 取得單一項目 1–10 分查表列（未有提供數據嘅項目或級別回傳 null 陣列，不作自行推算）
+    function getScoreScale1To10(metricKey, gender, form = 'S1') {
+      const g = gender === 'F' ? 'F' : 'M';
+      const f = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'].includes(String(form || '').trim().toUpperCase())
+        ? String(form || '').trim().toUpperCase()
+        : 'S1';
+      const formTable = FITNESS_SCORE_LOOKUP_TABLE[g] && FITNESS_SCORE_LOOKUP_TABLE[g][f];
+      if (!formTable || !Array.isArray(formTable[metricKey])) {
+        return Array.from({ length: 10 }, () => null);
+      }
+      return Array.from({ length: 10 }, (_, idx) => {
+        const val = formTable[metricKey][idx];
+        return val === undefined || val === '' ? null : val;
+      });
+    }
+
+    // 將 Riverside Run (mmss) 冇冒號格式格式化顯示
+    function formatScoreCellValue(metricKey, rawVal) {
+      if (rawVal === null || rawVal === undefined || rawVal === '') return '—';
+      if (metricKey === 'shingMunRunSec') {
+        if (typeof rawVal === 'number' && !Number.isNaN(rawVal)) {
+          const str = String(Math.round(rawVal));
+          if (str.length >= 3) {
+            const secs = Number(str.slice(-2));
+            const mins = Number(str.slice(0, -2));
+            if (!Number.isNaN(mins) && !Number.isNaN(secs) && secs < 60) {
+              return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+          }
+          return formatSecToTime(rawVal);
+        }
+        const strVal = String(rawVal).trim();
+        const rangeMatch = strVal.match(/^([<>]?)(\d{3,4})\s*-\s*(\d{3,4})$/);
+        if (rangeMatch) {
+          const fmtMmssDigits = (digits) => {
+            const s = Number(digits.slice(-2));
+            const m = Number(digits.slice(0, -2));
+            return (!Number.isNaN(m) && !Number.isNaN(s) && s < 60)
+              ? `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+              : digits;
+          };
+          return `${fmtMmssDigits(rangeMatch[2])}-${fmtMmssDigits(rangeMatch[3])}`;
+        }
+        const singleBoundMatch = strVal.match(/^([<>]=?)\s*(\d{3,4})$/);
+        if (singleBoundMatch) {
+          const digits = singleBoundMatch[2];
+          const s = Number(digits.slice(-2));
+          const m = Number(digits.slice(0, -2));
+          const formatted = (!Number.isNaN(m) && !Number.isNaN(s) && s < 60)
+            ? `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+            : digits;
+          return `${singleBoundMatch[1]} ${formatted}`;
+        }
+        const parsedSec = parseTimeToSec(strVal);
+        return parsedSec !== null ? formatSecToTime(parsedSec) : strVal;
+      }
+      if (typeof rawVal === 'string') {
+        const meta = METRICS.find((m) => m.key === metricKey);
+        return meta && meta.unit ? `${rawVal} ${meta.unit}` : rawVal;
+      }
+      return formatMetricValue(metricKey, rawVal);
+    }
+
+    // 將查表格內嘅值轉為數值門檻
+    function parseThresholdNumber(metricKey, rawVal) {
+      if (rawVal === null || rawVal === undefined || rawVal === '') return null;
+      if (typeof rawVal === 'number' && !Number.isNaN(rawVal)) {
+        if (metricKey === 'shingMunRunSec') {
+          const str = String(Math.round(rawVal));
+          if (str.length >= 3) {
+            const s = Number(str.slice(-2));
+            const m = Number(str.slice(0, -2));
+            if (!Number.isNaN(m) && !Number.isNaN(s) && s < 60) return m * 60 + s;
+          }
+        }
+        return rawVal;
+      }
+      const str = String(rawVal).trim();
+      const rangeParts = str.match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/);
+      if (rangeParts) {
+        const a = Number(rangeParts[1]);
+        const b = Number(rangeParts[2]);
+        if (!Number.isNaN(a) && !Number.isNaN(b)) {
+          if (metricKey === 'shingMunRunSec') {
+            const toSec = (n) => {
+              const d = String(Math.round(n));
+              if (d.length >= 3) {
+                const sec = Number(d.slice(-2));
+                const min = Number(d.slice(0, -2));
+                if (!Number.isNaN(min) && !Number.isNaN(sec) && sec < 60) return min * 60 + sec;
+              }
+              return n;
+            };
+            return Math.max(toSec(a), toSec(b));
+          }
+          return Math.min(a, b);
+        }
+      }
+      const numMatch = str.match(/-?\d+(?:\.\d+)?/);
+      if (!numMatch) return null;
+      const num = Number(numMatch[0]);
+      if (Number.isNaN(num)) return null;
+      if (metricKey === 'shingMunRunSec') {
+        const d = String(Math.round(num));
+        if (d.length >= 3) {
+          const sec = Number(d.slice(-2));
+          const min = Number(d.slice(0, -2));
+          if (!Number.isNaN(min) && !Number.isNaN(sec) && sec < 60) return min * 60 + sec;
+        }
+      }
+      return num;
+    }
+
+    // 依 1–10 分查表計算實際所得分數
+    function lookupFitnessScore1To10(metricKey, value, gender, form = 'S1') {
+      if (value === null || value === undefined || value === '') return null;
+      const num = Number(value);
+      if (Number.isNaN(num)) return null;
+      const scale = getScoreScale1To10(metricKey, gender, form);
+      const hasAnyData = scale.some((v) => v !== null && v !== undefined && v !== '');
+      if (!hasAnyData) return null;
+
+      const meta = METRICS.find((m) => m.key === metricKey);
+      const isLowerBetter = Boolean(meta && meta.higherIsBetter === false);
+      let earned = 0;
+
+      for (let i = 0; i < scale.length; i += 1) {
+        const targetNum = parseThresholdNumber(metricKey, scale[i]);
+        if (targetNum === null) continue;
+        const met = isLowerBetter ? num <= targetNum : num >= targetNum;
+        if (met) earned = i + 1;
+      }
+      return earned;
+    }
 
     // 解析帶單位或逗號嘅數值（例如 "100下"、"100 次"、"1,850"）為數字
     function parseNumericValue(val) {
@@ -1047,7 +1373,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       return { ok: true, url: parsed.toString() };
     }
 
-    // 解析 Google Sheet 紀錄（即使某列未填 student_id 但有姓名，亦會建立獨立紀錄顯示）
+    // 解析 Google Sheet 紀錄
     function applyGoogleSheetRecords(rawRecords) {
       if (!Array.isArray(rawRecords) || rawRecords.length === 0) {
         throw new Error('Google Sheet 回傳資料為空，請確認 records 分頁第 2 列起有資料');
@@ -1111,10 +1437,11 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       if (!appData.students.some((s) => s.id === loggedInStudentId)) loggedInStudentId = null;
     }
 
-    // 公開榜單（本學年龍虎榜 Top 20 與歷屆學校紀錄 Top 20）毋須登入任何學生或老師戶口即可顯示
+    // 公開榜單與本學年體能評分參照毋須登入即可顯示
     function renderPublicLeaderboards() {
       renderCurrentTop20();
       renderSchoolRecord();
+      renderScoringReference();
     }
 
     function fetchGoogleSheetViaJsonp(baseUrl, timeoutMs = 10000) {
@@ -1243,6 +1570,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       syncStaffTabsVisibility();
       panels.forEach((panel) => panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`));
       if (tabId === 'personal') renderPersonalView();
+      if (tabId === 'scoring-reference') renderScoringReference();
       if (tabId === 'current-top20') renderCurrentTop20();
       if (tabId === 'school-record') renderSchoolRecord();
       if (tabId === 'pe-monitoring') renderPeMonitoring();
@@ -1491,6 +1819,46 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       }).join('');
     }
 
+    // 體能評分參照分頁初始化與渲染（只顯示已填入之 1–10 分查表數據；未提供維持「—」）
+    function initScoringReferenceControls() {
+      ['refGenderSelect', 'refFormSelect'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', renderScoringReference);
+      });
+    }
+
+    function renderScoringReference() {
+      const genderEl = document.getElementById('refGenderSelect');
+      const formEl = document.getElementById('refFormSelect');
+      const tbodyEl = document.getElementById('scoringReferenceTableBody');
+      if (!genderEl || !formEl || !tbodyEl) return;
+
+      const gender = genderEl.value || 'M';
+      const form = formEl.value || 'S1';
+      const passScore = ['S5', 'S6'].includes(form) ? 4 : 5;
+      const physicalMetrics = METRICS.filter((m) => !['heightCm', 'weightKg', 'bmi'].includes(m.key));
+
+      tbodyEl.innerHTML = physicalMetrics.map((meta) => {
+        const scores = getScoreScale1To10(meta.key, gender, form);
+        const cells = scores.map((val, idx) => {
+          const scoreNum = idx + 1;
+          const hasVal = val !== null && val !== undefined && val !== '';
+          const highlightClass = hasVal && scoreNum === passScore
+            ? 'font-bold text-emerald-700 bg-emerald-50/70'
+            : (hasVal && scoreNum === 10 ? 'font-bold text-brand-800' : (hasVal ? 'text-slate-800' : 'text-slate-400'));
+          const displayText = hasVal ? formatScoreCellValue(meta.key, val) : '—';
+          return `<td class="px-3 py-3 text-right whitespace-nowrap ${highlightClass}">${displayText}</td>`;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-3.5 py-3 font-semibold text-slate-900 whitespace-nowrap">${meta.label}</td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+    }
+
     function initCurrentTop20Controls() {
       const eventSelect = document.getElementById('currentEventSelect');
       const physicalMetrics = METRICS.filter((m) => !['heightCm', 'weightKg', 'bmi'].includes(m.key));
@@ -1645,15 +2013,12 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
     const FIVE_YEAR_ORDER = ['22/23年度', '23/24年度', '24/25年度', '25/26年度', '26/27年度'];
     const FIVE_YEAR_DESC = [...FIVE_YEAR_ORDER].reverse();
 
-    function isMetricPassed(metricKey, value, gender) {
-      if (value === null || value === undefined || value === '') return null;
-      const num = Number(value);
-      if (Number.isNaN(num)) return null;
-      const std = SCHOOL_FITNESS_STANDARDS[gender === 'F' ? 'F' : 'M'];
-      if (!std || std[metricKey] === undefined) return null;
-      const target = std[metricKey];
-      const meta = METRICS.find((m) => m.key === metricKey);
-      return meta && meta.higherIsBetter === false ? num <= target : num >= target;
+    // 判斷單筆紀錄是否達標（S1–S4 達標線為 5 分；S5–S6 達標線為 4 分；查表無資料則回傳 null）
+    function isMetricPassed(metricKey, value, gender, form = 'S1') {
+      const earnedScore = lookupFitnessScore1To10(metricKey, value, gender, form || 'S1');
+      if (earnedScore === null) return null;
+      const passScore = ['S5', 'S6'].includes(String(form || '').trim().toUpperCase()) ? 4 : 5;
+      return earnedScore >= passScore;
     }
 
     function classifyBmi(bmi) {
@@ -1694,7 +2059,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       const yearText = yearFilter === 'ALL_5Y' ? '近 5 學年（22/23–26/27）' : yearFilter;
 
       document.getElementById('peStaffContextBanner').innerHTML = `
-        <div><strong class="text-slate-900">PE 科共用帳戶 · 校本評分達標率（僅供老師參考，學生端不顯示）</strong></div>
+        <div><strong class="text-slate-900">PE 科共用帳戶 · 1–10 分查表達標率（S1–S4 達標 5 分；S5–S6 達標 4 分 · 僅供老師參考）</strong></div>
         <div class="text-xs text-slate-600">篩選範圍：<strong>${yearText}</strong> · <strong>${genderText}</strong> · 樣本紀錄 <strong>${allRows.length}</strong> 筆</div>
       `;
 
@@ -1707,7 +2072,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       const highBmiPct = Math.round(((counts.overweight + counts.obese) / totalBmiCount) * 100);
 
       const passChecks = allRows
-        .map((x) => isMetricPassed(passMetricKey, getRecordMetricValue(x.record, passMetricKey), x.student.gender))
+        .map((x) => isMetricPassed(passMetricKey, getRecordMetricValue(x.record, passMetricKey), x.student.gender, x.student.form))
         .filter((v) => v !== null);
       const overallPassRate = passChecks.length > 0 ? Math.round((passChecks.filter(Boolean).length / passChecks.length) * 100) : 0;
       const selectedMetricMeta = METRICS.find((m) => m.key === passMetricKey) || METRICS[3];
@@ -1731,14 +2096,14 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         <div class="rounded-2xl border border-slate-200 bg-white p-4">
           <div class="text-xs font-semibold text-slate-500">${selectedMetricMeta.label}達標率（老師參考）</div>
           <div class="text-2xl font-bold text-brand-800 mt-1 tabular-nums">${passChecks.length ? `${overallPassRate}%` : '—'}</div>
-          <div class="text-xs text-slate-500 mt-1">校本標準 · 有效測試共 ${passChecks.length} 筆</div>
+          <div class="text-xs text-slate-500 mt-1">S1–S4 5分 / S5–S6 4分 · 有效測試共 ${passChecks.length} 筆</div>
         </div>
       `;
 
       const yearlyPassRates = FIVE_YEAR_ORDER.map((yr) => {
         const yrChecks = allRows
           .filter((x) => x.academicYear === yr)
-          .map((x) => isMetricPassed(passMetricKey, getRecordMetricValue(x.record, passMetricKey), x.student.gender))
+          .map((x) => isMetricPassed(passMetricKey, getRecordMetricValue(x.record, passMetricKey), x.student.gender, x.student.form))
           .filter((v) => v !== null);
         return yrChecks.length === 0 ? 0 : Math.round((yrChecks.filter(Boolean).length / yrChecks.length) * 100);
       });
@@ -1785,7 +2150,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       const calcRateForYear = (yr, mKey) => {
         const list = allRows
           .filter((x) => x.academicYear === yr)
-          .map((x) => isMetricPassed(mKey, getRecordMetricValue(x.record, mKey), x.student.gender))
+          .map((x) => isMetricPassed(mKey, getRecordMetricValue(x.record, mKey), x.student.gender, x.student.form))
           .filter((v) => v !== null);
         return list.length === 0 ? '—' : `${Math.round((list.filter(Boolean).length / list.length) * 100)}%`;
       };
@@ -1961,6 +2326,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
     window.addEventListener('DOMContentLoaded', () => {
       initNavigation();
       populateStudentAndMetricSelects();
+      initScoringReferenceControls();
       initCurrentTop20Controls();
       initSchoolRecordControls();
       initPeMonitoringControls();
