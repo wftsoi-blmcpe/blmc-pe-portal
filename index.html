@@ -263,6 +263,8 @@
                 <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">仰臥起坐達標率</th>
                 <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">掌上壓達標率</th>
                 <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">立定跳遠達標率</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">斜身引體上升達標率</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">坐地前伸達標率</th>
                 <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">城門河跑達標率</th>
               </tr>
             </thead>
@@ -865,19 +867,6 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       { key: 'shingMunRunSec', label: '城門河耐力跑', unit: 'mm:ss', higherIsBetter: false, isTimeSec: true, color: '#dc2626', bgFill: 'rgba(220, 38, 38, 0.12)' },
       { key: 'run9Min', label: '9分鐘跑（中一上學期）', unit: 'm', higherIsBetter: true, color: '#0284c7', bgFill: 'rgba(2, 132, 199, 0.12)' }
     ];
-
-    // 建立空白 1–10 分級別查表（未有提供嘅數據留空 null，不作自行推算）
-    function createEmptyFormScoreTable() {
-      return {
-        pushup: Array(10).fill(null),
-        situp: Array(10).fill(null),
-        sitReach: Array(10).fill(null),
-        run9Min: Array(10).fill(null),
-        shingMunRunSec: Array(10).fill(null),
-        broadJump: Array(10).fill(null),
-        inclinePullup: Array(10).fill(null)
-      };
-    }
 
     // 校本 1–10 分查表（只填入你提供嘅 boys 同 girls 數據，未提供留空，不作推算）
     const FITNESS_SCORE_LOOKUP_TABLE = {
@@ -2175,6 +2164,8 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
             <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'situp')}</td>
             <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'pushup')}</td>
             <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'broadJump')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'inclinePullup')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'sitReach')}</td>
             <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'shingMunRunSec')}</td>
           </tr>
         `;
