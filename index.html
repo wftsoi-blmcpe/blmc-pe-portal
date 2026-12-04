@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // 配置 Tailwind 主題字型與品牌藍色系
     tailwind.config = {
       theme: {
         extend: {
@@ -33,15 +34,15 @@
   </script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
-  <!-- 專業藍色漸層頂欄（附浸信會呂明才中學校徽及細緻暗斜紋） -->
+  <!-- 專業藍色漸層頂欄（附浸信會呂明才中學校徽背景水印及細緻暗斜紋） -->
   <header class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-brand-900 to-brand-700 text-white shadow-lg border-b border-blue-400/20">
-    <!-- 細緻暗斜紋底層（少於 45 度：28deg） -->
+    <!-- 細緻暗斜紋底層（28 度斜紋增添質感） -->
     <div
       aria-hidden="true"
       class="pointer-events-none absolute inset-0 opacity-[0.095]"
       style="background-image: repeating-linear-gradient(28deg, rgba(255,255,255,0.72) 0px, rgba(255,255,255,0.72) 1.25px, transparent 1.25px, transparent 11px);"
     ></div>
-    <!-- 校徽背景水印（載入到圖片先顯示，唔會出白色格仔或替代圖案） -->
+    <!-- 校徽背景水印（成功載入圖片先顯示，失敗即移除避免出現破損或白色方框） -->
     <img
       src="浸信會呂明才中學.jpg"
       alt=""
@@ -851,11 +852,25 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       F: { situp: 28, pushup: 8, broadJump: 150, inclinePullup: 6, sitReach: 12, shingMunRunSec: 1140, run9Min: 1550 }
     };
 
+    // 解析帶單位或逗號嘅數值（例如 "100下"、"100 次"、"1,850"）為數字
+    function parseNumericValue(val) {
+      if (val === null || val === undefined || val === '') return null;
+      if (typeof val === 'number') return Number.isNaN(val) ? null : val;
+      const str = String(val).trim();
+      if (!str) return null;
+      const directNum = Number(str);
+      if (!Number.isNaN(directNum)) return directNum;
+      const match = str.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+      if (!match) return null;
+      const parsed = Number(match[0]);
+      return Number.isNaN(parsed) ? null : parsed;
+    }
+
     // 計算 BMI（保留一位小數）
     function calculateBmi(heightCm, weightKg) {
-      const h = Number(heightCm);
-      const w = Number(weightKg);
-      if (!h || !w || Number.isNaN(h) || Number.isNaN(w) || h <= 0 || w <= 0) return null;
+      const h = parseNumericValue(heightCm);
+      const w = parseNumericValue(weightKg);
+      if (!h || !w || h <= 0 || w <= 0) return null;
       const heightM = h / 100;
       return Math.round((w / (heightM * heightM)) * 10) / 10;
     }
@@ -888,24 +903,24 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         if (!Number.isNaN(mins) && !Number.isNaN(secs) && secs < 60) return Math.round(mins * 60 + secs);
       }
       if (!cleaned.includes(':')) {
-        const asNum = Number(cleaned);
-        if (!Number.isNaN(asNum)) {
+        const asNum = parseNumericValue(cleaned);
+        if (asNum !== null) {
           return asNum > 0 && asNum < 1 ? Math.round(asNum * 86400) : Math.round(asNum);
         }
         return null;
       }
       const parts = cleaned.split(':').map((p) => p.trim());
       if (parts.length === 2) {
-        const mins = Number(parts[0]);
-        const secs = Number(Number(parts[1]));
-        if (Number.isNaN(mins) || Number.isNaN(secs) || mins < 0 || secs < 0 || secs >= 60) return null;
+        const mins = parseNumericValue(parts[0]);
+        const secs = parseNumericValue(parts[1]);
+        if (mins === null || secs === null || mins < 0 || secs < 0 || secs >= 60) return null;
         return Math.round(mins * 60 + secs);
       }
       if (parts.length === 3) {
-        const hours = Number(parts[0]);
-        const mins = Number(parts[1]);
-        const secs = Number(Number(parts[2]));
-        if (Number.isNaN(hours) || Number.isNaN(mins) || Number.isNaN(secs) || hours < 0 || mins < 0 || secs < 0) return null;
+        const hours = parseNumericValue(parts[0]);
+        const mins = parseNumericValue(parts[1]);
+        const secs = parseNumericValue(parts[2]);
+        if (hours === null || mins === null || secs === null || hours < 0 || mins < 0 || secs < 0) return null;
         if (hours > 0 && hours <= 45 && secs === 0 && mins < 60) return Math.round(hours * 60 + mins);
         if (hours === 0 && mins <= 45) return Math.round(mins * 60 + secs);
         return Math.round(hours * 3600 + mins * 60 + secs);
@@ -913,17 +928,33 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       return null;
     }
 
+    // 支援多個常見欄位別名提取體能項目數值
     function getRecordMetricValue(record, metricKey) {
       if (!record) return null;
       if (metricKey === 'bmi') {
         if (record.heightCm && record.weightKg) return calculateBmi(record.heightCm, record.weightKg);
-        return record.bmi ?? null;
+        return parseNumericValue(record.bmi);
       }
       if (metricKey === 'shingMunRunSec') {
-        const raw = record.shingMunRunSec ?? record.shing_mun_time ?? null;
+        const raw = record.shingMunRunSec ?? record.shing_mun_time ?? record.shing_mun_run ?? null;
         return parseTimeToSec(raw);
       }
-      return record[metricKey] ?? null;
+      const aliasMap = {
+        heightCm: [record.heightCm, record.height_cm, record.height],
+        weightKg: [record.weightKg, record.weight_kg, record.weight],
+        situp: [record.situp, record.sit_up, record.situps],
+        pushup: [record.pushup, record.push_up, record.pushups, record.push_ups],
+        broadJump: [record.broadJump, record.broad_jump_cm, record.broad_jump],
+        inclinePullup: [record.inclinePullup, record.incline_pullup, record.pullup, record.pull_up],
+        sitReach: [record.sitReach, record.sit_reach_cm, record.sit_reach],
+        run9Min: [record.run9Min, record.run_9min_m, record.run_9min]
+      };
+      const candidates = aliasMap[metricKey] || [record[metricKey]];
+      for (const item of candidates) {
+        const num = parseNumericValue(item);
+        if (num !== null) return num;
+      }
+      return null;
     }
 
     function formatSecToTime(totalSec) {
@@ -1065,15 +1096,18 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
       return { ok: true, url: parsed.toString() };
     }
 
+    // 解析 Google Sheet 紀錄（即使某列未填 student_id 但有姓名，亦會建立獨立紀錄顯示）
     function applyGoogleSheetRecords(rawRecords) {
       if (!Array.isArray(rawRecords) || rawRecords.length === 0) {
         throw new Error('Google Sheet 回傳資料為空，請確認 records 分頁第 2 列起有資料');
       }
       const studentMap = new Map();
       rawRecords.forEach((row, idx) => {
-        const sid = String(row.student_id || row.id || '').trim();
-        if (!sid) return;
-        const name = String(row.name || `學生 ${sid}`).trim();
+        const rawSid = String(row.student_id || row.id || '').trim();
+        const name = String(row.name || '').trim();
+        if (!rawSid && !name) return;
+        const sid = rawSid || `NOID_ROW_${idx + 2}`;
+        const displayName = name || `學生 ${sid}`;
         const gender = String(row.gender || 'M').trim().toUpperCase() === 'F' ? 'F' : 'M';
         const className = String(row.class || row.className || '').trim() || '1A';
         const formMatch = className.match(/^([1-6])/);
@@ -1083,23 +1117,18 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
 
         if (!studentMap.has(sid)) {
           studentMap.set(sid, {
-            id: sid, name, gender, form, className,
+            id: sid, name: displayName, gender, form, className,
             entryYear: String(row.entry_year || '2026').trim(),
             dob, password: customPw || (dob ? `lmc${dob}` : ''), records: []
           });
         }
         const student = studentMap.get(sid);
-        student.name = name;
+        student.name = displayName;
         student.className = className;
         student.form = form;
         if (dob && !student.dob) student.dob = dob;
         if (customPw) student.password = customPw;
 
-        const toNum = (v) => {
-          if (v === null || v === undefined || v === '') return null;
-          const n = Number(v);
-          return Number.isNaN(n) ? null : n;
-        };
         const rawRun = row.shing_mun_time ?? row.shingMunRunSec;
         const shingMunRunSec = parseTimeToSec(rawRun);
         const academicYear = String(row.academic_year || row.academicYear || appData.currentAcademicYear || '26/27年度').trim();
@@ -1113,18 +1142,20 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         student.records.push({
           term: String(row.term || `第${idx + 1}次測試`).trim(),
           academicYear, isCurrentYear,
-          heightCm: toNum(row.height_cm ?? row.heightCm),
-          weightKg: toNum(row.weight_kg ?? row.weightKg),
-          situp: toNum(row.situp), pushup: toNum(row.pushup),
-          broadJump: toNum(row.broad_jump_cm ?? row.broadJump),
-          inclinePullup: toNum(row.incline_pullup ?? row.inclinePullup),
-          sitReach: toNum(row.sit_reach_cm ?? row.sitReach),
-          shingMunRunSec, run9Min: toNum(row.run_9min_m ?? row.run9Min)
+          heightCm: parseNumericValue(row.height_cm ?? row.heightCm),
+          weightKg: parseNumericValue(row.weight_kg ?? row.weightKg),
+          situp: parseNumericValue(row.situp),
+          pushup: parseNumericValue(row.pushup ?? row.push_up ?? row.pushups),
+          broadJump: parseNumericValue(row.broad_jump_cm ?? row.broadJump),
+          inclinePullup: parseNumericValue(row.incline_pullup ?? row.inclinePullup),
+          sitReach: parseNumericValue(row.sit_reach_cm ?? row.sitReach),
+          shingMunRunSec,
+          run9Min: parseNumericValue(row.run_9min_m ?? row.run9Min)
         });
       });
 
       const parsedStudents = Array.from(studentMap.values());
-      if (parsedStudents.length === 0) throw new Error('找不到有效嘅 student_id 紀錄，請檢查第 1 列欄位名稱');
+      if (parsedStudents.length === 0) throw new Error('找不到有效嘅學生資料，請檢查第 1 列欄位名稱');
       appData.students = parsedStudents;
       if (!appData.students.some((s) => s.id === loggedInStudentId)) loggedInStudentId = null;
     }
@@ -1519,6 +1550,7 @@ S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,1
         document.getElementById(id).addEventListener('change', renderCurrentTop20);
       });
     }
+
     // 確保本學年龍虎榜 Top 20 不受登入狀態限制，直接由現有資料／Google Sheet 同步資料計算
     function renderCurrentTop20() {
       const metricKey = document.getElementById('currentEventSelect').value;
