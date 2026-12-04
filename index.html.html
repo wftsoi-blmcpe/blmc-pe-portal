@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLMC 體育體能平台 (BLMC PE Portal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+HK:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans HK', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+  <!-- 專業藍色漸層頂欄（附浸信會呂明才中學校徽及細緻暗斜紋） -->
+  <header class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-brand-900 to-brand-700 text-white shadow-lg border-b border-blue-400/20">
+    <!-- 細緻暗斜紋底層（少於 45 度：28deg） -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-[0.095]"
+      style="background-image: repeating-linear-gradient(28deg, rgba(255,255,255,0.72) 0px, rgba(255,255,255,0.72) 1.25px, transparent 1.25px, transparent 11px);"
+    ></div>
+    <!-- 細緻背景光影點綴 -->
+    <div class="pointer-events-none absolute -right-12 -top-12 w-64 h-64 rounded-full bg-blue-400/10 blur-2xl"></div>
+    <div class="pointer-events-none absolute left-1/3 -bottom-16 w-72 h-72 rounded-full bg-indigo-300/10 blur-2xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3.5 sm:gap-4">
+        <!-- 浸信會呂明才中學校徽徽章（優先載入同目錄圖片，失敗時自動顯示 SVG 校徽） -->
+        <div class="shrink-0 w-14 h-16 sm:w-16 sm:h-[4.5rem] rounded-2xl bg-white p-1.5 shadow-md ring-2 ring-white/80 flex items-center justify-center overflow-hidden">
+          <img
+            src="浸信會呂明才中學.jpg"
+            alt="浸信會呂明才中學校徽"
+            class="w-full h-full object-contain hidden"
+            onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg
+            viewBox="0 0 120 140"
+            class="w-full h-full"
+            role="img"
+            aria-label="浸信會呂明才中學校徽"
+          >
+            <rect x="18" y="6" width="84" height="32" rx="2" fill="#ffffff" stroke="#1e40af" stroke-width="3.2" />
+            <text x="60" y="19" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700" letter-spacing="1.2">浸信會</text>
+            <text x="60" y="32.5" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="700" letter-spacing="0.8">呂明才中學</text>
+
+            <path
+              d="M 18 38 L 102 38 L 102 74 C 102 98 81 112 60 120 C 39 112 18 98 18 74 Z"
+              fill="#ffffff"
+              stroke="#1e40af"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+
+            <line x1="60" y1="45" x2="60" y2="65" stroke="#1e40af" stroke-width="3" stroke-linecap="round" />
+            <line x1="52" y1="52" x2="68" y2="52" stroke="#1e40af" stroke-width="3" stroke-linecap="round" />
+
+            <path d="M 60 71 C 48 67 35 68 27 71 L 27 100 C 36 97 49 98 60 103 Z" fill="#ffffff" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M 60 71 C 72 67 85 68 93 71 L 93 100 C 84 97 71 98 60 103 Z" fill="#ffffff" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="60" y1="71" x2="60" y2="103" stroke="#1e40af" stroke-width="2.2" />
+            <path d="M 32 103 C 42 101 52 102 60 106 C 68 102 78 101 88 103" fill="none" stroke="#1e40af" stroke-width="1.8" stroke-linecap="round" />
+
+            <text x="43" y="83" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">致</text>
+            <text x="43" y="95" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">知</text>
+            <text x="77" y="83" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">明</text>
+            <text x="77" y="95" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="700">道</text>
+
+            <path d="M 8 108 L 22 112 L 22 125 L 8 122 L 13 115 Z" fill="#ffffff" stroke="#1e40af" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M 112 108 L 98 112 L 98 125 L 112 122 L 107 115 Z" fill="#ffffff" stroke="#1e40af" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M 20 113 Q 60 123 100 113 L 100 127 Q 60 137 20 127 Z" fill="#ffffff" stroke="#1e40af" stroke-width="2.6" stroke-linejoin="round" />
+            <text x="60" y="125" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="800" letter-spacing="0.6">B.L.M.C.S.S.</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-blue-200">
+              Baptist Lui Ming Choi Secondary School
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-0.5">
+            浸信會呂明才中學 · 體育體能平台（PE Portal）
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-1">
+            學生個人體育成長進程
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto shrink-0">
+        <div class="text-xs text-blue-100 bg-white/12 backdrop-blur-xs px-3.5 py-2 rounded-xl border border-white/20 shadow-2xs">
+          測試學年：<strong class="text-white font-bold">26/27年度</strong>
+        </div>
+        <button
+          type="button"
+          id="staffAuthToggleBtn"
+          class="text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/25 bg-slate-900/50 hover:bg-slate-900/75 text-white transition-colors"
+        >
+          PE 同事登入
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 輕量提示列 -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center justify-between gap-3 text-xs sm:text-sm">
+    <span id="toastMessage"></span>
+    <button type="button" id="toastCloseBtn" class="text-slate-400 hover:text-white font-bold px-1" aria-label="關閉提示">✕</button>
+  </div>
+
+  <!-- PE 同事登入視窗 -->
+  <div id="staffLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">PE 科同事共用帳戶登入</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            登入後可查看「PE 同事監察（近5學年）」達標率及「老師測試與匯入」工具；一般同學打開網頁時不會顯示此區。
+          </p>
+        </div>
+        <button type="button" id="closeStaffModalBtn" class="text-slate-400 hover:text-slate-700 font-bold px-1.5" aria-label="關閉">✕</button>
+      </div>
+
+      <form id="staffLoginForm" class="space-y-3">
+        <div>
+          <label for="staffAccountInput" class="block text-xs font-semibold text-slate-700 mb-1">PE 科共用帳號</label>
+          <input
+            id="staffAccountInput"
+            type="text"
+            required
+            value="pe_staff"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="staffPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">PE 科密碼</label>
+          <input
+            id="staffPasswordInput"
+            type="password"
+            required
+            placeholder="請輸入 PE 科密碼"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+          />
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+          <div>預設測試密碼：<code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 font-semibold">blmcpe2627</code>（可在程式碼 <code class="bg-white px-1 py-0.5 rounded">STAFF_CREDENTIALS</code> 修改）。</div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancelStaffModalBtn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            取消
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-xs font-semibold text-white">
+            登入 PE 同事模式
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 主導覽分頁（學生預設先入個人體能紀錄；PE 同事登入後才顯示 PE 同事監察及老師工具） -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 overflow-x-auto py-2.5">
+        <button type="button" data-tab="personal" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-700 text-white shadow-xs transition-all">
+          個人體能紀錄
+        </button>
+        <button type="button" data-tab="current-top20" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+          本學年龍虎榜 (Top 20)
+        </button>
+        <button type="button" data-tab="school-record" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+          歷屆學校紀錄 (Top 20)
+        </button>
+        <button type="button" data-tab="pe-monitoring" class="nav-tab staff-only-tab hidden shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+          PE 同事監察（近5學年）
+        </button>
+        <button type="button" data-tab="teacher-tools" class="nav-tab staff-only-tab hidden shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+          老師測試與匯入
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- ========================================================= -->
+    <!-- TAB 1: PE 同事監察（近5學年） (PE STAFF 5-YEAR MONITOR)      -->
+    <!-- ========================================================= -->
+    <section id="tab-pe-monitoring" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">PE 科同事監察儀表板（近 5 學年）</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+                PE 科共用帳戶 · 僅供老師參考
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              追蹤近 5 學年（22/23 至 26/27 年度）學生 BMI 分布變化及按校本評分標準（2627 PE Score 1st term）計算之各體能項目達標率（只供老師參考，學生端不顯示）。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="peYearSelect" class="block text-xs font-medium text-slate-600 mb-1">測試學年（近 5 學年）</label>
+              <select
+                id="peYearSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="ALL_5Y">近 5 學年整體 (22/23–26/27)</option>
+                <option value="26/27年度">26/27年度</option>
+                <option value="25/26年度">25/26年度</option>
+                <option value="24/25年度">24/25年度</option>
+                <option value="23/24年度">23/24年度</option>
+                <option value="22/23年度">22/23年度</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="peGenderSelect" class="block text-xs font-medium text-slate-600 mb-1">學生組別</label>
+              <select
+                id="peGenderSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="ALL">男女合共</option>
+                <option value="M">男生組</option>
+                <option value="F">女生組</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="peStaffContextBanner" class="px-4 py-3 rounded-xl bg-brand-50/70 border border-brand-200/70 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2">
+        </div>
+
+        <div id="peBmiSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/40 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">近 5 學年體能項目達標率（及格率）走勢</h3>
+                <p class="text-xs text-slate-500">按校本評分標準（2627 PE Score 1st term）計算 · 僅供老師參考</p>
+              </div>
+              <select
+                id="pePassMetricSelect"
+                class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
+              ></select>
+            </div>
+            <div class="relative w-full h-64">
+              <canvas id="pePassRateChart"></canvas>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/40 space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">BMI 狀況分布（過輕 / 適中 / 過重 / 肥胖）</h3>
+              <p class="text-xs text-slate-500">根據每年身高與體重自動計算之 BMI 狀況統計</p>
+            </div>
+            <div class="relative w-full h-64">
+              <canvas id="peBmiDistChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-left whitespace-nowrap">測試學年</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">平均 BMI</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">適中比例</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">偏高 / 肥胖比例</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">仰臥起坐達標率</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">掌上壓達標率</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">立定跳遠達標率</th>
+                <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">城門河跑達標率</th>
+              </tr>
+            </thead>
+            <tbody id="peMonitoringTableBody" class="divide-y divide-slate-100 bg-white tabular-nums">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 個人體能紀錄 (MY FITNESS PROGRESS)                   -->
+    <!-- ========================================================= -->
+    <section id="tab-personal" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">個人體能歷程（純粹與自己比較）</h2>
+              <span id="independentBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                獨立帳戶登入 · 只能檢視自己紀錄
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              每位同學憑個人編號與密碼登入後，<strong>只能檢視自己的個人紀錄</strong>，無法瀏覽其他同學的資料；首次密碼為 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">lmc + 出生日期</code>，登入後可更改為 <strong>8 個數字</strong>密碼。
+            </p>
+          </div>
+
+          <div id="loggedInControls" class="hidden flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="openChangePwBtn"
+              class="px-3.5 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-semibold transition-colors"
+            >
+              更改密碼（8位數字）
+            </button>
+            <button
+              type="button"
+              id="studentLogoutBtn"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors"
+            >
+              登出戶口
+            </button>
+          </div>
+        </div>
+
+        <form id="studentLoginForm" class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="loginStudentIdInput" class="block text-xs font-semibold text-slate-700 mb-1">我的學生編號 (ID)</label>
+            <input
+              id="loginStudentIdInput"
+              type="text"
+              autocomplete="username"
+              required
+              placeholder="輸入你的學生編號（例如 S01）"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="loginPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">我的密碼 (PW)</label>
+            <input
+              id="loginPasswordInput"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="首次登入：lmc+出生日期"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+            />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-xs transition-colors"
+            >
+              登入個人紀錄
+            </button>
+          </div>
+        </form>
+
+        <div id="loginPrivacyNotice" class="text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+          私隱保障：同學一打開網站只會見到個人登入、本學年龍虎榜及歷屆學校紀錄，<strong>不會見到 PE 同事監察頁</strong>。如需老師協助測試某位同學版面，可按右上角「PE 同事登入」進入後台。
+        </div>
+
+        <form id="changePasswordForm" class="hidden pt-3 border-t border-slate-100 bg-slate-50/80 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">更改個人密碼</h3>
+              <p class="text-xs text-slate-500">新密碼必須剛好為 <strong>8 個數字</strong>（0–9），例如 <code class="bg-white px-1 py-0.5 rounded">20260901</code>。</p>
+            </div>
+            <button type="button" id="cancelChangePwBtn" class="text-xs font-semibold text-slate-500 hover:text-slate-800">取消</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="currentPwInput" class="block text-xs font-medium text-slate-700 mb-1">現時密碼</label>
+              <input
+                id="currentPwInput"
+                type="password"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="newPwInput" class="block text-xs font-medium text-slate-700 mb-1">新密碼（8 個數字）</label>
+              <input
+                id="newPwInput"
+                type="password"
+                inputmode="numeric"
+                maxlength="8"
+                pattern="\d{8}"
+                required
+                placeholder="輸入 8 位數字"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 tabular-nums focus:border-brand-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="w-full px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors"
+              >
+                確認更改密碼
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="studentProfileBanner" class="hidden pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600">
+        </div>
+      </div>
+
+      <div id="personalLockedPrompt" class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2 shadow-2xs">
+        <div class="text-base font-bold text-slate-800">請先輸入你的學生編號與密碼登入</div>
+        <p class="text-xs sm:text-sm text-slate-500">每位同學只會見到自己的個人歷屆體能紀錄與每年身高、體重及 BMI 變化，無法查看其他人紀錄。</p>
+      </div>
+
+      <div id="personalAuthenticatedContent" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <label for="metricSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                選擇體能或身體組成項目
+              </label>
+              <select
+                id="metricSelect"
+                class="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-brand-600 focus:outline-none"
+              ></select>
+              <p id="selectedMetricUnitHint" class="text-xs text-slate-500 mt-1.5"></p>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+              <button type="button" id="chartModeLine" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all">
+                歷屆折線圖
+              </button>
+              <button type="button" id="chartModeBar" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                柱狀對比圖
+              </button>
+            </div>
+          </div>
+
+          <div id="selfComparisonCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          </div>
+
+          <div class="relative w-full h-72 sm:h-80">
+            <canvas id="personalProgressChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+          <div class="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <h3 class="text-base font-bold text-slate-900">個人歷屆客觀紀錄明細（含身高、體重及自動計算 BMI）</h3>
+            <span class="text-xs text-slate-500">純粹客觀數字 · 附各項目單位（次／cm／kg／mm:ss／m）· 不顯示分數</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-left whitespace-nowrap">測試學年</th>
+                  <th scope="col" class="px-4 py-3 text-left whitespace-nowrap">階段 / 學期</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">身高 (cm)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">體重 (kg)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">BMI (kg/m²)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">仰臥起坐 (次)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">掌上壓 (次)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">立定跳遠 (cm)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">斜身引體上升 (次)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">坐地前伸 (cm)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">城門河耐力跑 (mm:ss)</th>
+                  <th scope="col" class="px-4 py-3 text-right whitespace-nowrap">9分鐘跑（中一上學期） (m)</th>
+                </tr>
+              </thead>
+              <tbody id="personalHistoryTableBody" class="divide-y divide-slate-100 bg-white tabular-nums">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 本學年龍虎榜 (CURRENT YEAR TOP 20)                  -->
+    <!-- ========================================================= -->
+    <section id="tab-current-top20" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">本學年體能龍虎榜（26/27年度 · 男女分開 Top 20）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              顯示本學年各體能項目表現最突出的前 20 名同學（分開男生組與女生組）。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="currentEventSelect" class="block text-xs font-medium text-slate-600 mb-1">體能項目</label>
+              <select
+                id="currentEventSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              ></select>
+            </div>
+
+            <div>
+              <label for="currentGenderSelect" class="block text-xs font-medium text-slate-600 mb-1">性別組別</label>
+              <select
+                id="currentGenderSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="M">男生組 (Boys)</option>
+                <option value="F">女生組 (Girls)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="currentFormSelect" class="block text-xs font-medium text-slate-600 mb-1">級別篩選</label>
+              <select
+                id="currentFormSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="ALL">全校級別</option>
+                <option value="S1">中一 (S1)</option>
+                <option value="S2">中二 (S2)</option>
+                <option value="S3">中三 (S3)</option>
+                <option value="S4">中四 (S4)</option>
+                <option value="S5">中五 (S5)</option>
+                <option value="S6">中六 (S6)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="currentLeaderboardBanner" class="px-4 py-3 rounded-xl bg-brand-50/70 border border-brand-200/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-center w-16">名次</th>
+                <th scope="col" class="px-4 py-3 text-left">姓名</th>
+                <th scope="col" class="px-4 py-3 text-left">班別</th>
+                <th scope="col" class="px-4 py-3 text-right">本學年最佳成績</th>
+                <th scope="col" class="px-4 py-3 text-left">測試學期</th>
+              </tr>
+            </thead>
+            <tbody id="currentTop20Body" class="divide-y divide-slate-100 bg-white tabular-nums">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 歷屆學校紀錄 SCHOOL RECORD TOP 20                  -->
+    <!-- ========================================================= -->
+    <section id="tab-school-record" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">歷屆學校紀錄 School Record（男女分開 Top 20）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              根據 records 中的歷屆資料抽取各項目最高紀錄前 20 名（分開男生組與女生組，每位同學只保留最佳一次紀錄）。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="srEventSelect" class="block text-xs font-medium text-slate-600 mb-1">體能項目</label>
+              <select
+                id="srEventSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              ></select>
+            </div>
+
+            <div>
+              <label for="srGenderSelect" class="block text-xs font-medium text-slate-600 mb-1">性別組別</label>
+              <select
+                id="srGenderSelect"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+              >
+                <option value="M">男生組 (Boys)</option>
+                <option value="F">女生組 (Girls)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="srHighlightCard" class="rounded-2xl bg-gradient-to-r from-brand-50 to-slate-50 border border-brand-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-center w-16">名次</th>
+                <th scope="col" class="px-4 py-3 text-right">校紀錄成績</th>
+                <th scope="col" class="px-4 py-3 text-left">姓名</th>
+                <th scope="col" class="px-4 py-3 text-left">當時班別</th>
+                <th scope="col" class="px-4 py-3 text-left">締造學年</th>
+              </tr>
+            </thead>
+            <tbody id="schoolRecordBody" class="divide-y divide-slate-100 bg-white tabular-nums">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: 老師測試與匯入工具 (TEACHER TOOLS)                    -->
+    <!-- ========================================================= -->
+    <section id="tab-teacher-tools" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">老師測試：預覽指定同學個人體能版面</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              只供老師在後台核對資料或示範時使用（一般同學喺「個人體能紀錄」分頁只會見到自己戶口）。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="teacherPreviewStudentSelect"
+              class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-brand-600 focus:outline-none"
+            ></select>
+            <button
+              type="button"
+              id="teacherPreviewStudentBtn"
+              class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition-colors"
+            >
+              開出該同學個人版面
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">Google Sheet 後台接駁與同步</h2>
+              <span id="gsSyncStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                本機示範模式
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              貼上已部署為「網頁應用程式 (Web App)」嘅 Google Apps Script 網址，儲存後每次重新整理頁面亦會自動同步最新 Google Sheet 數據。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="syncGoogleSheetBtn"
+              class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors"
+            >
+              立即同步 Google Sheet
+            </button>
+            <button
+              type="button"
+              id="clearGoogleSheetUrlBtn"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
+            >
+              清除網址
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-end">
+          <div class="lg:col-span-2">
+            <label for="googleSheetWebAppUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+              Google Apps Script Web App 網址（https://script.google.com/macros/s/.../exec）
+            </label>
+            <input
+              id="googleSheetWebAppUrl"
+              type="url"
+              placeholder="貼上你的 Google Apps Script 部署網址..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+            />
+          </div>
+          <div>
+            <button
+              type="button"
+              id="saveGoogleSheetUrlBtn"
+              class="w-full px-4 py-2 rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 text-sm font-semibold transition-colors"
+            >
+              儲存接駁網址
+            </button>
+          </div>
+        </div>
+
+        <details class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700">
+          <summary class="cursor-pointer font-semibold text-slate-900">
+            點樣喺 Google Sheet 開一個最簡單嘅唯讀接駁 API？（Apps Script 範本）
+          </summary>
+          <p class="mt-2 text-slate-600 leading-relaxed">
+            喺 Google Sheet 開 <strong>擴充功能 &gt; Apps Script</strong>，貼上以下簡短程式，再按 <strong>部署 &gt; 新增部署作業 &gt; 網頁應用程式</strong>（存取權選「所有人」），複製取得嘅 <code>/exec</code> 網址貼去上面即可：
+          </p>
+          <pre class="mt-2 bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto font-mono text-[11px] leading-relaxed">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('records') || ss.getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  const headers = rows.shift() || [];
+  const records = rows.filter(r =&gt; r[0]).map(r =&gt; {
+    const obj = {};
+    headers.forEach((h, i) =&gt; { obj[String(h).trim()] = r[i]; });
+    return obj;
+  });
+  const payload = JSON.stringify({ records });
+  const cb = e &amp;&amp; e.parameter &amp;&amp; e.parameter.callback;
+  if (cb) {
+    return ContentService
+      .createTextOutput(`${cb}(${payload})`)
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService
+    .createTextOutput(payload)
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </details>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">快速新增學生體能紀錄（即時測試）</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              可即時為任何樣本學生新增一筆學年測試數據，系統會自動計算 BMI，並同步更新個人歷程、本學年龍虎榜及 PE 科近 5 學年監察。
+            </p>
+          </div>
+
+          <form id="quickAddForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="addStudentSelect" class="block text-xs font-semibold text-slate-700 mb-1">選擇學生</label>
+                <select
+                  id="addStudentSelect"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                ></select>
+              </div>
+              <div>
+                <label for="addTermInput" class="block text-xs font-semibold text-slate-700 mb-1">測試學年</label>
+                <input
+                  id="addTermInput"
+                  type="text"
+                  value="26/27年度"
+                  required
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="addHeight" class="block text-xs font-medium text-slate-600 mb-1">身高 (cm)</label>
+                <input id="addHeight" type="number" min="100" max="220" step="0.1" placeholder="例如 170.5" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addWeight" class="block text-xs font-medium text-slate-600 mb-1">體重 (kg)</label>
+                <input id="addWeight" type="number" min="25" max="160" step="0.1" placeholder="例如 58.0" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addSitup" class="block text-xs font-medium text-slate-600 mb-1">仰臥起坐 (次)</label>
+                <input id="addSitup" type="number" min="0" max="200" placeholder="例如 45" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addPushup" class="block text-xs font-medium text-slate-600 mb-1">掌上壓 (次)</label>
+                <input id="addPushup" type="number" min="0" max="200" placeholder="例如 28" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addJump" class="block text-xs font-medium text-slate-600 mb-1">立定跳遠 (cm)</label>
+                <input id="addJump" type="number" min="50" max="350" placeholder="例如 215" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addPullup" class="block text-xs font-medium text-slate-600 mb-1">斜身引體上升 (次)</label>
+                <input id="addPullup" type="number" min="0" max="100" placeholder="例如 18" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addReach" class="block text-xs font-medium text-slate-600 mb-1">坐地前伸 (cm)</label>
+                <input id="addReach" type="number" min="-30" max="80" step="0.5" placeholder="例如 14.5" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div>
+                <label for="addEndurance" class="block text-xs font-medium text-slate-600 mb-1">城門河耐力跑 (mm:ss)</label>
+                <input id="addEndurance" type="text" placeholder="例如 14:25" pattern="^\d{1,2}:\d{2}$" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="addRun9Min" class="block text-xs font-medium text-slate-600 mb-1">9分鐘跑（中一上學期） (m)</label>
+                <input id="addRun9Min" type="number" min="500" max="3500" placeholder="例如 1950" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm tabular-nums" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button
+                type="submit"
+                class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-xs transition-colors"
+              >
+                儲存並更新圖表與龍虎榜
+              </button>
+              <button
+                type="button"
+                id="resetSampleDataBtn"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
+              >
+                還原預設樣本數據
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Google Sheet / CSV 欄位參考</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Google Sheet `records` 分頁建議使用以下標準英文欄位名稱。
+              </p>
+            </div>
+            <button
+              type="button"
+              id="copyCsvBtn"
+              class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+            >
+              複製 CSV 範本
+            </button>
+          </div>
+
+          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">
+            <pre id="csvTemplateBlock">student_id,name,gender,class,form,dob,password,term,academic_year,is_current_year,height_cm,weight_kg,situp,pushup,broad_jump_cm,incline_pullup,sit_reach_cm,shing_mun_time,run_9min_m
+S01,陳梓軒,M,4A,S4,20100412,,中一上學期,23/24年度,FALSE,162.5,50.0,35,14,180,9,5.5,16:55,1860
+S01,陳梓軒,M,4A,S4,20100412,,上學期,26/27年度,TRUE,173.0,60.5,56,34,224,21,13.5,14:06,
+S02,林家晴,F,2B,S2,20120823,,中一上學期,25/26年度,FALSE,156.0,45.5,31,9,156,7,16.0,18:25,1620
+S03,張樂天,M,1A,S1,20140115,,中一上學期,26/27年度,TRUE,160.0,48.0,34,12,176,8,7.5,17:08,1790</pre>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200/70 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-brand-900">PE 科共用登入設定（可按需修改）：</p>
+            <p>預設共用帳號：<code class="bg-white px-1 py-0.5 rounded">pe_staff</code> · 預設密碼：<code class="bg-white px-1 py-0.5 rounded">blmcpe2627</code>（位於 <code class="bg-white px-1 py-0.5 rounded">STAFF_CREDENTIALS</code>）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <script>
+    // PE 科同事共用登入憑證（上線前建議修改 password）
+    const STAFF_CREDENTIALS = {
+      username: 'pe_staff',
+      password: '91720000'
+    };
+
+    // 體能與身體組成項目設定
+    const METRICS = [
+      { key: 'heightCm', label: '身高', unit: 'cm', higherIsBetter: true, color: '#0369a1', bgFill: 'rgba(3, 105, 161, 0.12)' },
+      { key: 'weightKg', label: '體重', unit: 'kg', higherIsBetter: true, color: '#4f46e5', bgFill: 'rgba(79, 70, 229, 0.12)' },
+      { key: 'bmi', label: 'BMI', unit: 'kg/m²', higherIsBetter: true, isComputedBmi: true, color: '#0891b2', bgFill: 'rgba(8, 145, 178, 0.12)' },
+      { key: 'situp', label: '仰臥起坐', unit: '次', higherIsBetter: true, color: '#1d4ed8', bgFill: 'rgba(29, 78, 216, 0.12)' },
+      { key: 'pushup', label: '掌上壓', unit: '次', higherIsBetter: true, color: '#0f766e', bgFill: 'rgba(15, 118, 110, 0.12)' },
+      { key: 'broadJump', label: '立定跳遠', unit: 'cm', higherIsBetter: true, color: '#b45309', bgFill: 'rgba(180, 83, 9, 0.12)' },
+      { key: 'inclinePullup', label: '斜身引體上升', unit: '次', higherIsBetter: true, color: '#7c3aed', bgFill: 'rgba(124, 58, 237, 0.12)' },
+      { key: 'sitReach', label: '坐地前伸', unit: 'cm', higherIsBetter: true, color: '#db2777', bgFill: 'rgba(219, 39, 119, 0.12)' },
+      { key: 'shingMunRunSec', label: '城門河耐力跑', unit: 'mm:ss', higherIsBetter: false, isTimeSec: true, color: '#dc2626', bgFill: 'rgba(220, 38, 38, 0.12)' },
+      { key: 'run9Min', label: '9分鐘跑（中一上學期）', unit: 'm', higherIsBetter: true, color: '#0284c7', bgFill: 'rgba(2, 132, 199, 0.12)' }
+    ];
+
+    // 校本達標門檻（只供 PE 同事監察儀表板參考，不向學生顯示）
+    const SCHOOL_FITNESS_STANDARDS = {
+      M: { situp: 35, pushup: 15, broadJump: 180, inclinePullup: 10, sitReach: 5, shingMunRunSec: 1050, run9Min: 1750 },
+      F: { situp: 28, pushup: 8, broadJump: 150, inclinePullup: 6, sitReach: 12, shingMunRunSec: 1140, run9Min: 1550 }
+    };
+
+    // 計算 BMI（保留一位小數）
+    function calculateBmi(heightCm, weightKg) {
+      const h = Number(heightCm);
+      const w = Number(weightKg);
+      if (!h || !w || Number.isNaN(h) || Number.isNaN(w) || h <= 0 || w <= 0) return null;
+      const heightM = h / 100;
+      return Math.round((w / (heightM * heightM)) * 10) / 10;
+    }
+
+    // 解析各類時間格式（mm:ss、Date 物件、中文分秒、Excel 分數天等）為總秒數
+    function parseTimeToSec(timeStr) {
+      if (timeStr === null || timeStr === undefined || timeStr === '') return null;
+      if (typeof timeStr === 'number' && !Number.isNaN(timeStr)) {
+        if (timeStr > 0 && timeStr < 1) return Math.round(timeStr * 86400);
+        return timeStr >= 0 ? Math.round(timeStr) : null;
+      }
+      if (timeStr instanceof Date && !Number.isNaN(timeStr.getTime())) {
+        const hrs = timeStr.getHours();
+        const mins = timeStr.getMinutes();
+        const secs = timeStr.getSeconds();
+        return hrs === 0 ? mins * 60 + secs : hrs * 60 + mins;
+      }
+      const cleaned = String(timeStr)
+        .trim()
+        .replace(/^(?:1899|1900)[-\/]\d{1,2}[-\/]\d{1,2}[\sT]+/i, '')
+        .replace(/\s*(?:GMT|UTC).*$/i, '')
+        .replace(/[：]/g, ':')
+        .replace(/分/g, ':')
+        .replace(/秒.*$/g, '');
+      if (!cleaned) return null;
+      if (/^\d{1,2}\.\d{1,2}$/.test(cleaned)) {
+        const [mPart, sPart] = cleaned.split('.');
+        const mins = Number(mPart);
+        const secs = Number(sPart);
+        if (!Number.isNaN(mins) && !Number.isNaN(secs) && secs < 60) return Math.round(mins * 60 + secs);
+      }
+      if (!cleaned.includes(':')) {
+        const asNum = Number(cleaned);
+        if (!Number.isNaN(asNum)) {
+          return asNum > 0 && asNum < 1 ? Math.round(asNum * 86400) : Math.round(asNum);
+        }
+        return null;
+      }
+      const parts = cleaned.split(':').map((p) => p.trim());
+      if (parts.length === 2) {
+        const mins = Number(parts[0]);
+        const secs = Number(Number(parts[1]));
+        if (Number.isNaN(mins) || Number.isNaN(secs) || mins < 0 || secs < 0 || secs >= 60) return null;
+        return Math.round(mins * 60 + secs);
+      }
+      if (parts.length === 3) {
+        const hours = Number(parts[0]);
+        const mins = Number(parts[1]);
+        const secs = Number(Number(parts[2]));
+        if (Number.isNaN(hours) || Number.isNaN(mins) || Number.isNaN(secs) || hours < 0 || mins < 0 || secs < 0) return null;
+        if (hours > 0 && hours <= 45 && secs === 0 && mins < 60) return Math.round(hours * 60 + mins);
+        if (hours === 0 && mins <= 45) return Math.round(mins * 60 + secs);
+        return Math.round(hours * 3600 + mins * 60 + secs);
+      }
+      return null;
+    }
+
+    function getRecordMetricValue(record, metricKey) {
+      if (!record) return null;
+      if (metricKey === 'bmi') {
+        if (record.heightCm && record.weightKg) return calculateBmi(record.heightCm, record.weightKg);
+        return record.bmi ?? null;
+      }
+      if (metricKey === 'shingMunRunSec') {
+        const raw = record.shingMunRunSec ?? record.shing_mun_time ?? null;
+        return parseTimeToSec(raw);
+      }
+      return record[metricKey] ?? null;
+    }
+
+    function formatSecToTime(totalSec) {
+      if (totalSec === null || totalSec === undefined || Number.isNaN(totalSec)) return '—';
+      const rounded = Math.round(totalSec);
+      const mins = Math.floor(rounded / 60);
+      const secs = rounded % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatMetricValue(metricKey, value) {
+      if (value === null || value === undefined || value === '') return '—';
+      const meta = METRICS.find((m) => m.key === metricKey);
+      if (!meta) return String(value);
+      if (meta.isTimeSec) return formatSecToTime(value);
+      if (meta.key === 'bmi') return `${Number(value).toFixed(1)} kg/m²`;
+      return `${value} ${meta.unit}`;
+    }
+
+    function createInitialData() {
+      return {
+        currentAcademicYear: '26/27年度',
+        students: [
+          {
+            id: 'S01', name: '陳梓軒', gender: 'M', form: 'S4', className: '4A', entryYear: '2023', dob: '20100412', password: 'lmc20100412',
+            records: [
+              { term: '中一上學期', academicYear: '23/24年度', isCurrentYear: false, heightCm: 162.5, weightKg: 50.0, situp: 35, pushup: 14, broadJump: 180, inclinePullup: 9, sitReach: 5.5, shingMunRunSec: 1015, run9Min: 1860 },
+              { term: '上學期', academicYear: '26/27年度', isCurrentYear: true, heightCm: 173.0, weightKg: 60.5, situp: 56, pushup: 34, broadJump: 224, inclinePullup: 21, sitReach: 13.5, shingMunRunSec: 846, run9Min: null }
+            ]
+          },
+          {
+            id: 'S02', name: '林家晴', gender: 'F', form: 'S2', className: '2B', entryYear: '2025', dob: '20120823', password: 'lmc20120823',
+            records: [
+              { term: '中一上學期', academicYear: '25/26年度', isCurrentYear: false, heightCm: 156.0, weightKg: 45.5, situp: 31, pushup: 9, broadJump: 156, inclinePullup: 7, sitReach: 16.0, shingMunRunSec: 1105, run9Min: 1620 },
+              { term: '上學期', academicYear: '26/27年度', isCurrentYear: true, heightCm: 159.0, weightKg: 48.0, situp: 39, pushup: 15, broadJump: 170, inclinePullup: 11, sitReach: 20.5, shingMunRunSec: 1032, run9Min: null }
+            ]
+          },
+          {
+            id: 'S03', name: '張樂天', gender: 'M', form: 'S1', className: '1A', entryYear: '2026', dob: '20140115', password: 'lmc20140115',
+            records: [
+              { term: '中一上學期', academicYear: '26/27年度', isCurrentYear: true, heightCm: 160.0, weightKg: 48.0, situp: 34, pushup: 12, broadJump: 176, inclinePullup: 8, sitReach: 7.5, shingMunRunSec: 1028, run9Min: 1790 }
+            ]
+          }
+        ],
+        currentYearExtraEntries: generateCurrentYearMockEntries()
+      };
+    }
+
+    function generateCurrentYearMockEntries() {
+      const boyNames = ['李浩然', '吳柏宇', '鄭子謙', '何家朗', '蔡文軒', '許卓賢', '麥建邦', '譚嘉豪', '邱梓峰', '彭世傑', '羅啟軒', '宋宇軒', '鄧冠宇', '江偉誠', '韓諾言', '郭家俊', '馬子朗', '謝柏豪'];
+      const girlNames = ['陳雅婷', '黃心怡', '李嘉敏', '周曉彤', '梁詠琪', '吳思穎', '鄭寶兒', '何詩敏', '蔡樂怡', '許靜雯', '麥芷晴', '譚凱琳', '邱可盈', '彭敏儀', '羅心柔', '宋希彤', '鄧曉晴', '江嘉儀'];
+      const forms = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
+      const entries = [];
+      boyNames.forEach((name, idx) => {
+        const form = forms[idx % forms.length];
+        entries.push({
+          id: `CY_M_${idx}`, name, gender: 'M', form, className: `${form.replace('S', '')}${['A', 'B', 'C', 'D'][idx % 4]}`, term: '26/27年度 上學期',
+          situp: 64 - idx * 1.4 > 30 ? Math.round(64 - idx * 1.4) : 32, pushup: 45 - idx * 1.5 > 10 ? Math.round(45 - idx * 1.5) : 12,
+          broadJump: 242 - idx * 3.5, inclinePullup: 27 - Math.floor(idx * 0.9), sitReach: Number((18.5 - idx * 0.7).toFixed(1)),
+          shingMunRunSec: 802 + idx * 14, run9Min: form === 'S1' ? 2080 - idx * 35 : null
+        });
+      });
+      girlNames.forEach((name, idx) => {
+        const form = forms[idx % forms.length];
+        entries.push({
+          id: `CY_F_${idx}`, name, gender: 'F', form, className: `${form.replace('S', '')}${['A', 'B', 'C', 'D'][idx % 4]}`, term: '26/27年度 上學期',
+          situp: 52 - idx * 1.2 > 26 ? Math.round(52 - idx * 1.2) : 28, pushup: 26 - Math.floor(idx * 0.9),
+          broadJump: 194 - idx * 2.8, inclinePullup: 18 - Math.floor(idx * 0.7), sitReach: Number((27.5 - idx * 0.8).toFixed(1)),
+          shingMunRunSec: 945 + idx * 16, run9Min: form === 'S1' ? 1820 - idx * 30 : null
+        });
+      });
+      return entries;
+    }
+
+    let appData = createInitialData();
+    let activeTab = 'personal';
+    let isPeStaffLoggedIn = false;
+    let loggedInStudentId = null;
+    let selectedMetricKey = 'situp';
+    let chartType = 'line';
+    let personalChartInstance = null;
+    let pePassRateChartInstance = null;
+    let peBmiDistChartInstance = null;
+    const GS_URL_STORAGE_KEY = 'blmc_pe_gs_webapp_url';
+
+    function getSavedGoogleSheetUrl() {
+      try { return localStorage.getItem(GS_URL_STORAGE_KEY) || ''; } catch (err) { return ''; }
+    }
+    function saveGoogleSheetUrl(url) {
+      try {
+        if (url) localStorage.setItem(GS_URL_STORAGE_KEY, url);
+        else localStorage.removeItem(GS_URL_STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    function normalizeGoogleAppsScriptExecUrl(rawUrl) {
+      const cleaned = String(rawUrl || '').trim().replace(/^['"]+|['"]+$/g, '');
+      if (!cleaned) return { ok: false, error: '請先輸入 Google Apps Script Web App 網址' };
+      let parsed = null;
+      try { parsed = new URL(cleaned); } catch (err) {
+        return { ok: false, error: '網址格式有誤：請貼上完整嘅 https://script.google.com/macros/s/.../exec 網址' };
+      }
+      const isGoogleScriptHost = parsed.hostname === 'script.google.com' || parsed.hostname === 'script.googleusercontent.com';
+      if (parsed.protocol !== 'https:' || !isGoogleScriptHost) {
+        return { ok: false, error: '網址格式有誤：請使用 Google Apps Script 產生嘅 https://script.google.com/.../exec 網址' };
+      }
+      const normalizedPath = parsed.pathname.replace(/\/+$/, '');
+      if (normalizedPath.endsWith('/dev')) {
+        return { ok: false, error: '你貼上嘅係 /dev 測試網址，請改用「管理部署作業」入面以 /exec 結尾嘅網址' };
+      }
+      if (!normalizedPath.endsWith('/exec')) {
+        return { ok: false, error: '網址格式有誤：請使用以 /exec 結尾嘅 Google Apps Script 網頁應用程式網址' };
+      }
+      return { ok: true, url: parsed.toString() };
+    }
+
+    function applyGoogleSheetRecords(rawRecords) {
+      if (!Array.isArray(rawRecords) || rawRecords.length === 0) {
+        throw new Error('Google Sheet 回傳資料為空，請確認 records 分頁第 2 列起有資料');
+      }
+      const studentMap = new Map();
+      rawRecords.forEach((row, idx) => {
+        const sid = String(row.student_id || row.id || '').trim();
+        if (!sid) return;
+        const name = String(row.name || `學生 ${sid}`).trim();
+        const gender = String(row.gender || 'M').trim().toUpperCase() === 'F' ? 'F' : 'M';
+        const className = String(row.class || row.className || '').trim() || '1A';
+        const formMatch = className.match(/^([1-6])/);
+        const form = row.form ? String(row.form).trim() : (formMatch ? `S${formMatch[1]}` : 'S1');
+        const dob = String(row.dob || '').replace(/\D/g, '');
+        const customPw = row.password ? String(row.password).trim() : '';
+
+        if (!studentMap.has(sid)) {
+          studentMap.set(sid, {
+            id: sid, name, gender, form, className,
+            entryYear: String(row.entry_year || '2026').trim(),
+            dob, password: customPw || (dob ? `lmc${dob}` : ''), records: []
+          });
+        }
+        const student = studentMap.get(sid);
+        student.name = name;
+        student.className = className;
+        student.form = form;
+        if (dob && !student.dob) student.dob = dob;
+        if (customPw) student.password = customPw;
+
+        const toNum = (v) => {
+          if (v === null || v === undefined || v === '') return null;
+          const n = Number(v);
+          return Number.isNaN(n) ? null : n;
+        };
+        const rawRun = row.shing_mun_time ?? row.shingMunRunSec;
+        const shingMunRunSec = parseTimeToSec(rawRun);
+        const academicYear = String(row.academic_year || row.academicYear || appData.currentAcademicYear || '26/27年度').trim();
+        const isCurrentFlag = row.is_current_year;
+        const isCurrentYear = typeof isCurrentFlag === 'boolean'
+          ? isCurrentFlag
+          : (isCurrentFlag !== undefined && isCurrentFlag !== ''
+              ? ['true', '1', 'yes', 'y'].includes(String(isCurrentFlag).trim().toLowerCase())
+              : academicYear === appData.currentAcademicYear);
+
+        student.records.push({
+          term: String(row.term || `第${idx + 1}次測試`).trim(),
+          academicYear, isCurrentYear,
+          heightCm: toNum(row.height_cm ?? row.heightCm),
+          weightKg: toNum(row.weight_kg ?? row.weightKg),
+          situp: toNum(row.situp), pushup: toNum(row.pushup),
+          broadJump: toNum(row.broad_jump_cm ?? row.broadJump),
+          inclinePullup: toNum(row.incline_pullup ?? row.inclinePullup),
+          sitReach: toNum(row.sit_reach_cm ?? row.sitReach),
+          shingMunRunSec, run9Min: toNum(row.run_9min_m ?? row.run9Min)
+        });
+      });
+
+      const parsedStudents = Array.from(studentMap.values());
+      if (parsedStudents.length === 0) throw new Error('找不到有效嘅 student_id 紀錄，請檢查第 1 列欄位名稱');
+      appData.students = parsedStudents;
+      if (!appData.students.some((s) => s.id === loggedInStudentId)) loggedInStudentId = null;
+    }
+
+    function fetchGoogleSheetViaJsonp(baseUrl, timeoutMs = 10000) {
+      return new Promise((resolve, reject) => {
+        const cbName = `blmcGsCallback_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const script = document.createElement('script');
+        let finished = false;
+        const cleanup = () => {
+          if (window[cbName]) { try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+        const timer = setTimeout(() => {
+          if (finished) return;
+          finished = true; cleanup();
+          reject(new Error('連線逾時，請確認 Web App 網址正確且存取權為「所有人」'));
+        }, timeoutMs);
+        window[cbName] = (data) => {
+          if (finished) return;
+          finished = true; clearTimeout(timer); cleanup(); resolve(data);
+        };
+        script.onerror = () => {
+          if (finished) return;
+          finished = true; clearTimeout(timer); cleanup();
+          reject(new Error('未能載入 Apps Script 回應，請檢查網址是否以 /exec 結尾及是否已部署'));
+        };
+        script.src = `${baseUrl}${sep}callback=${encodeURIComponent(cbName)}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function syncFromGoogleSheet({ silent = false } = {}) {
+      const inputEl = document.getElementById('googleSheetWebAppUrl');
+      const syncBtn = document.getElementById('syncGoogleSheetBtn');
+      const badgeEl = document.getElementById('gsSyncStatusBadge');
+      const rawUrl = (inputEl ? inputEl.value : getSavedGoogleSheetUrl()).trim();
+      const check = normalizeGoogleAppsScriptExecUrl(rawUrl);
+      if (!check.ok) {
+        if (!silent) showToast(check.error);
+        return;
+      }
+      const url = check.url;
+      if (inputEl) inputEl.value = url;
+      saveGoogleSheetUrl(url);
+      if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = '同步中...'; }
+      if (silent && badgeEl) {
+        badgeEl.textContent = '自動同步中...';
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200';
+      }
+
+      try {
+        let payload = null;
+        try {
+          const response = await fetch(url, { method: 'GET', redirect: 'follow' });
+          if (!response.ok) throw new Error(`伺服器回應 ${response.status}`);
+          payload = await response.json();
+        } catch (fetchErr) {
+          payload = await fetchGoogleSheetViaJsonp(url);
+        }
+        const list = Array.isArray(payload) ? payload : payload && payload.records;
+        applyGoogleSheetRecords(list);
+        populateStudentAndMetricSelects();
+        populateTeacherStudentSelects();
+        renderPersonalView();
+        renderCurrentTop20();
+        renderSchoolRecord();
+        if (isPeStaffLoggedIn) renderPeMonitoring();
+        if (badgeEl) {
+          badgeEl.textContent = '已同步 Google Sheet';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+        if (!silent) showToast(`成功由 Google Sheet 同步 ${appData.students.length} 位同學紀錄`);
+      } catch (err) {
+        if (badgeEl) {
+          badgeEl.textContent = '同步失敗（沿用現有資料）';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+        }
+        if (!silent) showToast(`同步失敗：${err.message || '請檢查網址或權限設定'}`);
+      } finally {
+        if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = '立即同步 Google Sheet'; }
+      }
+    }
+
+    function getStudentPassword(student) {
+      if (!student) return '';
+      if (student.password) return String(student.password);
+      return `lmc${student.dob || ''}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { banner.classList.add('hidden'); }, 4200);
+    }
+
+    function syncStaffTabsVisibility() {
+      const staffTabs = document.querySelectorAll('.staff-only-tab');
+      staffTabs.forEach((el) => el.classList.toggle('hidden', !isPeStaffLoggedIn));
+      const toggleBtn = document.getElementById('staffAuthToggleBtn');
+      if (toggleBtn) {
+        toggleBtn.textContent = isPeStaffLoggedIn ? 'PE 同事已登入（登出）' : 'PE 同事登入';
+      }
+    }
+
+    function activateTab(tabId) {
+      const isStaffTab = ['pe-monitoring', 'teacher-tools'].includes(tabId);
+      if (isStaffTab && !isPeStaffLoggedIn) {
+        document.getElementById('staffLoginModal').classList.remove('hidden');
+        document.getElementById('staffPasswordInput').focus();
+        return;
+      }
+
+      activeTab = tabId;
+      const tabs = document.querySelectorAll('.nav-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach((btn) => {
+        const isMatch = btn.dataset.tab === tabId;
+        btn.className = isMatch
+          ? `nav-tab ${btn.classList.contains('staff-only-tab') ? 'staff-only-tab ' : ''}shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-700 text-white shadow-xs transition-all`
+          : `nav-tab ${btn.classList.contains('staff-only-tab') ? 'staff-only-tab ' : ''}shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all`;
+      });
+      syncStaffTabsVisibility();
+      panels.forEach((panel) => panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`));
+      if (tabId === 'personal') renderPersonalView();
+      if (tabId === 'current-top20') renderCurrentTop20();
+      if (tabId === 'school-record') renderSchoolRecord();
+      if (tabId === 'pe-monitoring') renderPeMonitoring();
+    }
+
+    function initNavigation() {
+      const tabs = document.querySelectorAll('.nav-tab');
+      const toastCloseBtn = document.getElementById('toastCloseBtn');
+      tabs.forEach((btn) => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+      if (toastCloseBtn) {
+        toastCloseBtn.addEventListener('click', () => document.getElementById('toastBanner').classList.add('hidden'));
+      }
+
+      const modal = document.getElementById('staffLoginModal');
+      document.getElementById('staffAuthToggleBtn').addEventListener('click', () => {
+        if (isPeStaffLoggedIn) {
+          isPeStaffLoggedIn = false;
+          syncStaffTabsVisibility();
+          if (['pe-monitoring', 'teacher-tools'].includes(activeTab)) {
+            activateTab('personal');
+          }
+          showToast('已登出 PE 同事共用帳戶');
+          return;
+        }
+        modal.classList.remove('hidden');
+        document.getElementById('staffPasswordInput').value = '';
+        document.getElementById('staffPasswordInput').focus();
+      });
+
+      document.getElementById('closeStaffModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancelStaffModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+
+      document.getElementById('staffLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const acct = document.getElementById('staffAccountInput').value.trim();
+        const pw = document.getElementById('staffPasswordInput').value.trim();
+        if (acct.toLowerCase() !== STAFF_CREDENTIALS.username.toLowerCase() || pw !== STAFF_CREDENTIALS.password) {
+          showToast('PE 同事帳號或密碼不正確');
+          return;
+        }
+        isPeStaffLoggedIn = true;
+        modal.classList.add('hidden');
+        syncStaffTabsVisibility();
+        activateTab('pe-monitoring');
+        showToast('已登入 PE 同事共用帳戶，可查閱近 5 學年監察及老師工具');
+      });
+
+      syncStaffTabsVisibility();
+      activateTab(activeTab);
+    }
+
+    function populateStudentAndMetricSelects() {
+      const metricSelect = document.getElementById('metricSelect');
+      if (metricSelect) {
+        metricSelect.innerHTML = METRICS.map((m) => `<option value="${m.key}">${m.label}</option>`).join('');
+        metricSelect.value = selectedMetricKey;
+      }
+    }
+
+    function renderPersonalView() {
+      const loginForm = document.getElementById('studentLoginForm');
+      const loginPrivacyNotice = document.getElementById('loginPrivacyNotice');
+      const loggedInControls = document.getElementById('loggedInControls');
+      const changePwForm = document.getElementById('changePasswordForm');
+      const profileBanner = document.getElementById('studentProfileBanner');
+      const lockedPrompt = document.getElementById('personalLockedPrompt');
+      const authContent = document.getElementById('personalAuthenticatedContent');
+      const badgeEl = document.getElementById('independentBadge');
+
+      const student = loggedInStudentId
+        ? appData.students.find((s) => String(s.id).trim().toUpperCase() === String(loggedInStudentId).trim().toUpperCase()) || null
+        : null;
+
+      if (!student) {
+        if (loginForm) loginForm.classList.remove('hidden');
+        if (loginPrivacyNotice) loginPrivacyNotice.classList.remove('hidden');
+        if (loggedInControls) loggedInControls.classList.add('hidden');
+        if (changePwForm) changePwForm.classList.add('hidden');
+        if (profileBanner) profileBanner.classList.add('hidden');
+        if (lockedPrompt) lockedPrompt.classList.remove('hidden');
+        if (authContent) authContent.classList.add('hidden');
+        if (badgeEl) badgeEl.textContent = '獨立帳戶登入 · 只能檢視自己紀錄';
+        return;
+      }
+
+      loggedInStudentId = student.id;
+      if (loginForm) loginForm.classList.add('hidden');
+      if (loginPrivacyNotice) loginPrivacyNotice.classList.add('hidden');
+      if (loggedInControls) loggedInControls.classList.remove('hidden');
+      if (profileBanner) profileBanner.classList.remove('hidden');
+      if (lockedPrompt) lockedPrompt.classList.add('hidden');
+      if (authContent) authContent.classList.remove('hidden');
+      if (badgeEl) badgeEl.textContent = `已登入個人戶口：${student.id} · 只能檢視自己紀錄`;
+
+      const latestRecord = student.records[student.records.length - 1] || null;
+      const latestBmi = latestRecord ? getRecordMetricValue(latestRecord, 'bmi') : null;
+
+      profileBanner.innerHTML = `
+        <div><span class="text-slate-400">學生編號：</span><strong class="text-slate-900">${student.id}</strong></div>
+        <div><span class="text-slate-400">姓名：</span><strong class="text-slate-900">${student.name}</strong></div>
+        <div><span class="text-slate-400">班別：</span><strong class="text-slate-900">${student.className}</strong></div>
+        <div><span class="text-slate-400">組別：</span><strong class="text-slate-900">${student.gender === 'M' ? '男生組' : '女生組'}</strong></div>
+        <div><span class="text-slate-400">最新 BMI：</span><strong class="text-brand-800 tabular-nums">${latestBmi !== null ? `${latestBmi.toFixed(1)} kg/m²` : '—'}</strong></div>
+        <div><span class="text-slate-400">累計測試次數：</span><strong class="text-brand-700 tabular-nums">${student.records.length} 次</strong></div>
+      `;
+
+      const metricMeta = METRICS.find((m) => m.key === selectedMetricKey) || METRICS[0];
+      const unitHintEl = document.getElementById('selectedMetricUnitHint');
+      if (unitHintEl) {
+        const directionNote = metricMeta.higherIsBetter ? '數值越高代表越高／越遠／越強' : '時間越短代表跑得越快';
+        unitHintEl.textContent = `量度單位：${metricMeta.unit} · ${directionNote}`;
+      }
+
+      const validPoints = student.records
+        .map((r, idx) => {
+          const val = getRecordMetricValue(r, metricMeta.key);
+          return {
+            index: idx,
+            label: `${r.academicYear || ''} ${r.term}`.trim(),
+            value: val !== null && val !== undefined && val !== '' ? Number(val) : null
+          };
+        })
+        .filter((pt) => pt.value !== null && !Number.isNaN(pt.value));
+
+      const cardsContainer = document.getElementById('selfComparisonCards');
+      if (validPoints.length === 0) {
+        cardsContainer.innerHTML = `<div class="col-span-full rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-500">此學生暫無「${metricMeta.label}」的測試紀錄。</div>`;
+      } else {
+        const firstPt = validPoints[0];
+        const latestPt = validPoints[validPoints.length - 1];
+        const bestVal = metricMeta.higherIsBetter
+          ? Math.max(...validPoints.map((p) => p.value))
+          : Math.min(...validPoints.map((p) => p.value));
+        const diff = latestPt.value - firstPt.value;
+        let diffText = '持平';
+        let diffTone = 'text-slate-700';
+
+        if (metricMeta.isTimeSec) {
+          if (diff < 0) { diffText = `快咗 ${formatSecToTime(Math.abs(diff))}`; diffTone = 'text-emerald-700'; }
+          else if (diff > 0) { diffText = `慢咗 ${formatSecToTime(diff)}`; diffTone = 'text-amber-700'; }
+        } else {
+          const roundedDiff = Math.round(diff * 10) / 10;
+          if (roundedDiff > 0) { diffText = `+${roundedDiff} ${metricMeta.unit}`; diffTone = 'text-emerald-700'; }
+          else if (roundedDiff < 0) { diffText = `${roundedDiff} ${metricMeta.unit}`; diffTone = 'text-amber-700'; }
+        }
+
+        cardsContainer.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+            <div class="text-xs font-medium text-slate-500">最早紀錄（${firstPt.label}）</div>
+            <div class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">${formatMetricValue(metricMeta.key, firstPt.value)}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+            <div class="text-xs font-medium text-slate-500">最新紀錄（${latestPt.label}）</div>
+            <div class="text-xl sm:text-2xl font-bold text-brand-800 mt-1 tabular-nums">${formatMetricValue(metricMeta.key, latestPt.value)}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+            <div class="text-xs font-medium text-slate-500">個人累積變化 · 個人最佳</div>
+            <div class="flex items-baseline justify-between gap-2 mt-1">
+              <span class="text-lg sm:text-xl font-bold ${diffTone} tabular-nums">${diffText}</span>
+              <span class="text-xs font-semibold text-slate-600 tabular-nums">最佳：${formatMetricValue(metricMeta.key, bestVal)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      renderPersonalChart(student, metricMeta);
+      renderPersonalHistoryTable(student);
+    }
+
+    function renderPersonalChart(student, metricMeta) {
+      if (typeof Chart === 'undefined') return;
+      const canvas = document.getElementById('personalProgressChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const labels = student.records.map((r) => `${r.academicYear || ''} ${r.term}`.trim());
+      const dataValues = student.records.map((r) => {
+        const val = getRecordMetricValue(r, metricMeta.key);
+        return val !== null && val !== undefined && val !== '' ? Number(val) : null;
+      });
+      if (personalChartInstance) personalChartInstance.destroy();
+      personalChartInstance = new Chart(ctx, {
+        type: chartType,
+        data: {
+          labels,
+          datasets: [{
+            label: `${student.name} — ${metricMeta.label} (${metricMeta.unit})`,
+            data: dataValues,
+            borderColor: metricMeta.color,
+            backgroundColor: chartType === 'line' ? metricMeta.bgFill : metricMeta.color,
+            borderWidth: 2.5, pointRadius: 5, pointHoverRadius: 7,
+            fill: chartType === 'line', tension: 0.25, spanGaps: false,
+            borderRadius: chartType === 'bar' ? 8 : 0
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: true, position: 'top', labels: { font: { family: 'Inter, Noto Sans HK, sans-serif', size: 12 } } },
+            tooltip: {
+              callbacks: {
+                label: (context) => context.parsed.y === null || context.parsed.y === undefined
+                  ? '未有測試數據'
+                  : `${metricMeta.label}：${formatMetricValue(metricMeta.key, context.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { family: 'Inter, Noto Sans HK, sans-serif', size: 11 } } },
+            y: {
+              beginAtZero: !metricMeta.isTimeSec && !['heightCm', 'weightKg', 'bmi'].includes(metricMeta.key),
+              ticks: {
+                font: { family: 'Inter, Noto Sans HK, sans-serif', size: 11 },
+                callback: (val) => metricMeta.isTimeSec ? formatSecToTime(val) : val
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderPersonalHistoryTable(student) {
+      const tbody = document.getElementById('personalHistoryTableBody');
+      if (!student.records.length) {
+        tbody.innerHTML = `<tr><td colspan="12" class="px-4 py-8 text-center text-slate-500">暫無紀錄</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = student.records.map((r) => {
+        const computedBmi = getRecordMetricValue(r, 'bmi');
+        const runSec = getRecordMetricValue(r, 'shingMunRunSec');
+        const fmtNumUnit = (val, unit) => val !== null && val !== undefined && val !== '' ? `${val} ${unit}` : '—';
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${r.academicYear || '—'}</td>
+            <td class="px-4 py-3 text-slate-700 whitespace-nowrap">${r.term || '—'}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.heightCm, 'cm')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.weightKg, 'kg')}</td>
+            <td class="px-4 py-3 text-right font-semibold text-brand-800 whitespace-nowrap">${computedBmi !== null ? `${computedBmi.toFixed(1)} kg/m²` : '—'}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.situp, '次')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.pushup, '次')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.broadJump, 'cm')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.inclinePullup, '次')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${fmtNumUnit(r.sitReach, 'cm')}</td>
+            <td class="px-4 py-3 text-right font-medium text-slate-900 whitespace-nowrap">${runSec !== null ? `${formatSecToTime(runSec)} (mm:ss)` : '—'}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${r.run9Min ? `${r.run9Min} m` : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function initCurrentTop20Controls() {
+      const eventSelect = document.getElementById('currentEventSelect');
+      const physicalMetrics = METRICS.filter((m) => !['heightCm', 'weightKg', 'bmi'].includes(m.key));
+      eventSelect.innerHTML = physicalMetrics.map((m) => `<option value="${m.key}">${m.label}</option>`).join('');
+      ['currentEventSelect', 'currentGenderSelect', 'currentFormSelect'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderCurrentTop20);
+      });
+    }
+
+    function renderCurrentTop20() {
+      const metricKey = document.getElementById('currentEventSelect').value;
+      const gender = document.getElementById('currentGenderSelect').value;
+      const formFilter = document.getElementById('currentFormSelect').value;
+      const meta = METRICS.find((m) => m.key === metricKey) || METRICS[3];
+      const candidates = [];
+
+      appData.students.forEach((s) => {
+        if (s.gender !== gender) return;
+        if (formFilter !== 'ALL' && s.form !== formFilter) return;
+        const cyRecs = s.records.filter((r) => {
+          const val = getRecordMetricValue(r, metricKey);
+          return r.isCurrentYear && val !== null && val !== undefined && val !== '';
+        });
+        if (cyRecs.length === 0) return;
+        const bestVal = cyRecs.reduce((acc, cur) => {
+          const v = Number(getRecordMetricValue(cur, metricKey));
+          if (acc === null) return v;
+          return meta.higherIsBetter ? Math.max(acc, v) : Math.min(acc, v);
+        }, null);
+        candidates.push({
+          name: s.name, className: s.className, form: s.form,
+          term: `${cyRecs[cyRecs.length - 1].academicYear || ''} ${cyRecs[cyRecs.length - 1].term}`.trim(),
+          value: bestVal
+        });
+      });
+
+      appData.currentYearExtraEntries.forEach((entry) => {
+        if (entry.gender !== gender) return;
+        if (formFilter !== 'ALL' && entry.form !== formFilter) return;
+        const val = getRecordMetricValue(entry, metricKey);
+        if (val === null || val === undefined || val === '') return;
+        candidates.push({ name: entry.name, className: entry.className, form: entry.form, term: entry.term, value: Number(val) });
+      });
+
+      candidates.sort((a, b) => (meta.higherIsBetter ? b.value - a.value : a.value - b.value));
+      const top20 = candidates.slice(0, 20);
+      const genderLabel = gender === 'M' ? '男生組 (Boys)' : '女生組 (Girls)';
+      const formLabel = formFilter === 'ALL' ? '全校級別' : `${formFilter} 級別`;
+
+      document.getElementById('currentLeaderboardBanner').innerHTML = `
+        <div class="font-semibold text-slate-800">${meta.label} · <span class="text-brand-700">${genderLabel}</span> · ${formLabel}</div>
+        <div class="text-xs text-slate-500">${meta.higherIsBetter ? '數值越高排越前' : '完成時間越短排越前'} · 顯示最多 Top 20（現有 ${top20.length} 筆）</div>
+      `;
+
+      const tbody = document.getElementById('currentTop20Body');
+      if (top20.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-10 text-center text-slate-500">目前所選條件下暫無本學年紀錄（例如「9分鐘跑」主要適用於中一上學期）。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = top20.map((item, idx) => {
+        const rank = idx + 1;
+        let rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${rank}</span>`;
+        if (rank === 1) rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold bg-amber-400 text-slate-950 shadow-2xs">1</span>`;
+        else if (rank === 2) rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold bg-slate-300 text-slate-900">2</span>`;
+        else if (rank === 3) rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold bg-amber-600/80 text-white">3</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-4 py-3 text-center">${rankBadge}</td>
+            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${item.name}</td>
+            <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${item.className}</td>
+            <td class="px-4 py-3 text-right font-bold text-brand-800 whitespace-nowrap">${formatMetricValue(metricKey, item.value)}</td>
+            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${item.term}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function initSchoolRecordControls() {
+      const srEventSelect = document.getElementById('srEventSelect');
+      const physicalMetrics = METRICS.filter((m) => !['heightCm', 'weightKg', 'bmi'].includes(m.key));
+      srEventSelect.innerHTML = physicalMetrics.map((m) => `<option value="${m.key}">${m.label}</option>`).join('');
+      document.getElementById('srEventSelect').addEventListener('change', renderSchoolRecord);
+      document.getElementById('srGenderSelect').addEventListener('change', renderSchoolRecord);
+    }
+
+    // 歷屆學校紀錄：每位同學只保留歷屆最佳一次紀錄，之後排前 20 名
+    function renderSchoolRecord() {
+      const metricKey = document.getElementById('srEventSelect').value;
+      const gender = document.getElementById('srGenderSelect').value;
+      const meta = METRICS.find((m) => m.key === metricKey) || METRICS[3];
+      const bestByStudent = new Map();
+
+      appData.students.forEach((student) => {
+        if (student.gender !== gender) return;
+        student.records.forEach((rec) => {
+          const rawVal = getRecordMetricValue(rec, metricKey);
+          if (rawVal === null || rawVal === undefined || rawVal === '') return;
+          const numericVal = Number(rawVal);
+          if (Number.isNaN(numericVal)) return;
+          const studentKey = String(student.id || student.name).trim().toUpperCase();
+          const candidate = {
+            name: student.name, className: student.className || '—',
+            year: rec.academicYear || rec.term || '—', value: numericVal
+          };
+          const existing = bestByStudent.get(studentKey);
+          if (!existing) { bestByStudent.set(studentKey, candidate); return; }
+          const isBetter = meta.higherIsBetter ? candidate.value > existing.value : candidate.value < existing.value;
+          if (isBetter) bestByStudent.set(studentKey, candidate);
+        });
+      });
+
+      const candidates = Array.from(bestByStudent.values());
+      candidates.sort((a, b) => (meta.higherIsBetter ? b.value - a.value : a.value - b.value));
+      const top20 = candidates.slice(0, 20).map((item, idx) => ({ ...item, rank: idx + 1 }));
+      const genderTitle = gender === 'M' ? '男生組歷屆校紀錄' : '女生組歷屆校紀錄';
+      const first = top20[0];
+
+      document.getElementById('srHighlightCard').innerHTML = first
+        ? `
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-brand-700">${genderTitle} · ${meta.label}最高紀錄保持者</div>
+            <div class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 tabular-nums">${first.name}（${first.className}）— <span class="text-brand-700">${formatMetricValue(metricKey, first.value)}</span></div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-600">締造學年：<strong class="text-slate-900">${first.year}</strong></div>
+        `
+        : `<div class="text-sm text-slate-500">records 中暫無「${genderTitle} · ${meta.label}」紀錄資料</div>`;
+
+      const tbody = document.getElementById('schoolRecordBody');
+      if (top20.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-10 text-center text-slate-500">records 中暫無「${genderTitle} · ${meta.label}」紀錄資料。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = top20.map((row) => {
+        const rank = row.rank;
+        const rankStyle = rank === 1 ? 'bg-amber-400 text-slate-950' : rank === 2 ? 'bg-slate-300 text-slate-900' : rank === 3 ? 'bg-amber-600/80 text-white' : 'bg-slate-100 text-slate-700';
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-4 py-3 text-center"><span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${rankStyle}">${rank}</span></td>
+            <td class="px-4 py-3 text-right font-bold text-slate-900 whitespace-nowrap">${formatMetricValue(metricKey, row.value)}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap">${row.name}</td>
+            <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${row.className}</td>
+            <td class="px-4 py-3 text-slate-500 whitespace-nowrap">${row.year}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    const FIVE_YEAR_ORDER = ['22/23年度', '23/24年度', '24/25年度', '25/26年度', '26/27年度'];
+    const FIVE_YEAR_DESC = [...FIVE_YEAR_ORDER].reverse();
+
+    function isMetricPassed(metricKey, value, gender) {
+      if (value === null || value === undefined || value === '') return null;
+      const num = Number(value);
+      if (Number.isNaN(num)) return null;
+      const std = SCHOOL_FITNESS_STANDARDS[gender === 'F' ? 'F' : 'M'];
+      if (!std || std[metricKey] === undefined) return null;
+      const target = std[metricKey];
+      const meta = METRICS.find((m) => m.key === metricKey);
+      return meta && meta.higherIsBetter === false ? num <= target : num >= target;
+    }
+
+    function classifyBmi(bmi) {
+      if (bmi === null || bmi === undefined || Number.isNaN(bmi)) return null;
+      if (bmi < 18.0) return 'underweight';
+      if (bmi <= 23.0) return 'normal';
+      if (bmi <= 25.0) return 'overweight';
+      return 'obese';
+    }
+
+    function initPeMonitoringControls() {
+      const passMetricSelect = document.getElementById('pePassMetricSelect');
+      const physicalMetrics = METRICS.filter((m) => !['heightCm', 'weightKg', 'bmi'].includes(m.key));
+      passMetricSelect.innerHTML = physicalMetrics.map((m) => `<option value="${m.key}">${m.label}達標率</option>`).join('');
+      ['peYearSelect', 'peGenderSelect', 'pePassMetricSelect'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderPeMonitoring);
+      });
+    }
+
+    function renderPeMonitoring() {
+      if (!isPeStaffLoggedIn || typeof Chart === 'undefined') return;
+      const yearFilter = document.getElementById('peYearSelect').value;
+      const genderFilter = document.getElementById('peGenderSelect').value;
+      const passMetricKey = document.getElementById('pePassMetricSelect').value;
+      const allRows = [];
+
+      appData.students.forEach((s) => {
+        if (genderFilter !== 'ALL' && s.gender !== genderFilter) return;
+        s.records.forEach((r) => {
+          const yr = r.academicYear || appData.currentAcademicYear;
+          if (!FIVE_YEAR_ORDER.includes(yr)) return;
+          if (yearFilter !== 'ALL_5Y' && yr !== yearFilter) return;
+          allRows.push({ student: s, record: r, academicYear: yr, bmi: getRecordMetricValue(r, 'bmi') });
+        });
+      });
+
+      const genderText = genderFilter === 'ALL' ? '男女合共' : genderFilter === 'M' ? '男生組' : '女生組';
+      const yearText = yearFilter === 'ALL_5Y' ? '近 5 學年（22/23–26/27）' : yearFilter;
+
+      document.getElementById('peStaffContextBanner').innerHTML = `
+        <div><strong class="text-slate-900">PE 科共用帳戶 · 校本評分達標率（僅供老師參考，學生端不顯示）</strong></div>
+        <div class="text-xs text-slate-600">篩選範圍：<strong>${yearText}</strong> · <strong>${genderText}</strong> · 樣本紀錄 <strong>${allRows.length}</strong> 筆</div>
+      `;
+
+      const validBmis = allRows.map((x) => x.bmi).filter((b) => b !== null && !Number.isNaN(b));
+      const avgBmi = validBmis.length > 0 ? (validBmis.reduce((a, b) => a + b, 0) / validBmis.length).toFixed(1) : '—';
+      const counts = { underweight: 0, normal: 0, overweight: 0, obese: 0 };
+      validBmis.forEach((b) => { const cat = classifyBmi(b); if (cat) counts[cat] += 1; });
+      const totalBmiCount = validBmis.length || 1;
+      const normalPct = Math.round((counts.normal / totalBmiCount) * 100);
+      const highBmiPct = Math.round(((counts.overweight + counts.obese) / totalBmiCount) * 100);
+
+      const passChecks = allRows
+        .map((x) => isMetricPassed(passMetricKey, getRecordMetricValue(x.record, passMetricKey), x.student.gender))
+        .filter((v) => v !== null);
+      const overallPassRate = passChecks.length > 0 ? Math.round((passChecks.filter(Boolean).length / passChecks.length) * 100) : 0;
+      const selectedMetricMeta = METRICS.find((m) => m.key === passMetricKey) || METRICS[3];
+
+      document.getElementById('peBmiSummaryGrid').innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-semibold text-slate-500">平均 BMI</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1 tabular-nums">${avgBmi === '—' ? '—' : `${avgBmi} kg/m²`}</div>
+          <div class="text-xs text-slate-500 mt-1">按身高與體重自動計算</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-semibold text-slate-500">BMI 適中比例</div>
+          <div class="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">${validBmis.length ? `${normalPct}%` : '—'}</div>
+          <div class="text-xs text-slate-500 mt-1">BMI 18.0 – 23.0 參考區間</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-semibold text-slate-500">BMI 偏高 / 肥胖比例</div>
+          <div class="text-2xl font-bold text-amber-700 mt-1 tabular-nums">${validBmis.length ? `${highBmiPct}%` : '—'}</div>
+          <div class="text-xs text-slate-500 mt-1">BMI &gt; 23.0 紀錄佔比</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-semibold text-slate-500">${selectedMetricMeta.label}達標率（老師參考）</div>
+          <div class="text-2xl font-bold text-brand-800 mt-1 tabular-nums">${passChecks.length ? `${overallPassRate}%` : '—'}</div>
+          <div class="text-xs text-slate-500 mt-1">校本標準 · 有效測試共 ${passChecks.length} 筆</div>
+        </div>
+      `;
+
+      const yearlyPassRates = FIVE_YEAR_ORDER.map((yr) => {
+        const yrChecks = allRows
+          .filter((x) => x.academicYear === yr)
+          .map((x) => isMetricPassed(passMetricKey, getRecordMetricValue(x.record, passMetricKey), x.student.gender))
+          .filter((v) => v !== null);
+        return yrChecks.length === 0 ? 0 : Math.round((yrChecks.filter(Boolean).length / yrChecks.length) * 100);
+      });
+
+      const passCtx = document.getElementById('pePassRateChart').getContext('2d');
+      if (pePassRateChartInstance) pePassRateChartInstance.destroy();
+      pePassRateChartInstance = new Chart(passCtx, {
+        type: 'line',
+        data: {
+          labels: FIVE_YEAR_ORDER,
+          datasets: [{
+            label: `${selectedMetricMeta.label}達標率 (%)`,
+            data: yearlyPassRates,
+            borderColor: '#1d4ed8', backgroundColor: 'rgba(29, 78, 216, 0.14)',
+            borderWidth: 2.5, pointRadius: 5, fill: true, tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { min: 0, max: 100, ticks: { callback: (v) => `${v}%` } } }
+        }
+      });
+
+      const bmiCtx = document.getElementById('peBmiDistChart').getContext('2d');
+      if (peBmiDistChartInstance) peBmiDistChartInstance.destroy();
+      peBmiDistChartInstance = new Chart(bmiCtx, {
+        type: 'bar',
+        data: {
+          labels: ['過輕 (<18.0)', '適中 (18.0–23.0)', '過重 (23.1–25.0)', '肥胖 (>25.0)'],
+          datasets: [{
+            label: '紀錄數目',
+            data: [counts.underweight, counts.normal, counts.overweight, counts.obese],
+            backgroundColor: ['#38bdf8', '#10b981', '#f59e0b', '#ef4444'], borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+      });
+
+      const calcRateForYear = (yr, mKey) => {
+        const list = allRows
+          .filter((x) => x.academicYear === yr)
+          .map((x) => isMetricPassed(mKey, getRecordMetricValue(x.record, mKey), x.student.gender))
+          .filter((v) => v !== null);
+        return list.length === 0 ? '—' : `${Math.round((list.filter(Boolean).length / list.length) * 100)}%`;
+      };
+
+      document.getElementById('peMonitoringTableBody').innerHTML = FIVE_YEAR_DESC.map((yr) => {
+        const yrRows = allRows.filter((x) => x.academicYear === yr);
+        const yrBmis = yrRows.map((x) => x.bmi).filter((b) => b !== null && !Number.isNaN(b));
+        const yrAvgBmi = yrBmis.length ? (yrBmis.reduce((a, b) => a + b, 0) / yrBmis.length).toFixed(1) : '—';
+        let yrNorm = 0;
+        let yrHigh = 0;
+        yrBmis.forEach((b) => {
+          const cat = classifyBmi(b);
+          if (cat === 'normal') yrNorm += 1;
+          if (cat === 'overweight' || cat === 'obese') yrHigh += 1;
+        });
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${yr}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${yrAvgBmi}</td>
+            <td class="px-4 py-3 text-right text-emerald-700 font-medium whitespace-nowrap">${yrBmis.length ? `${Math.round((yrNorm / yrBmis.length) * 100)}%` : '—'}</td>
+            <td class="px-4 py-3 text-right text-amber-700 font-medium whitespace-nowrap">${yrBmis.length ? `${Math.round((yrHigh / yrBmis.length) * 100)}%` : '—'}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'situp')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'pushup')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'broadJump')}</td>
+            <td class="px-4 py-3 text-right text-slate-800 whitespace-nowrap">${calcRateForYear(yr, 'shingMunRunSec')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function populateTeacherStudentSelects() {
+      const addSel = document.getElementById('addStudentSelect');
+      if (addSel) {
+        addSel.innerHTML = appData.students.map((s) => `<option value="${s.id}">${s.name}（${s.className}）</option>`).join('');
+      }
+      const previewSel = document.getElementById('teacherPreviewStudentSelect');
+      if (previewSel) {
+        const prev = previewSel.value;
+        previewSel.innerHTML = appData.students.map((s) => `<option value="${s.id}">${s.id} · ${s.name}（${s.className}）</option>`).join('');
+        if (appData.students.some((s) => s.id === prev)) previewSel.value = prev;
+      }
+    }
+
+    function initTeacherTools() {
+      populateTeacherStudentSelects();
+
+      document.getElementById('teacherPreviewStudentBtn').addEventListener('click', () => {
+        const sid = document.getElementById('teacherPreviewStudentSelect').value;
+        const student = appData.students.find((s) => s.id === sid);
+        if (!student) return;
+        loggedInStudentId = student.id;
+        activateTab('personal');
+        showToast(`老師預覽：已切換至 ${student.name}（${student.id}）個人體能版面`);
+      });
+
+      const gsUrlInput = document.getElementById('googleSheetWebAppUrl');
+      const gsBadge = document.getElementById('gsSyncStatusBadge');
+      const savedUrl = getSavedGoogleSheetUrl();
+      if (gsUrlInput && savedUrl) {
+        gsUrlInput.value = savedUrl;
+        if (gsBadge) {
+          gsBadge.textContent = '已儲存 Google Sheet 網址';
+          gsBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200';
+        }
+      }
+
+      document.getElementById('saveGoogleSheetUrlBtn').addEventListener('click', () => {
+        const raw = document.getElementById('googleSheetWebAppUrl').value;
+        const check = normalizeGoogleAppsScriptExecUrl(raw);
+        if (!check.ok) { showToast(check.error); return; }
+        document.getElementById('googleSheetWebAppUrl').value = check.url;
+        saveGoogleSheetUrl(check.url);
+        if (gsBadge) {
+          gsBadge.textContent = '已儲存 Google Sheet 網址';
+          gsBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200';
+        }
+        showToast('已儲存 Google Sheet 接駁網址');
+        syncFromGoogleSheet({ silent: true });
+      });
+
+      document.getElementById('clearGoogleSheetUrlBtn').addEventListener('click', () => {
+        saveGoogleSheetUrl('');
+        document.getElementById('googleSheetWebAppUrl').value = '';
+        if (gsBadge) {
+          gsBadge.textContent = '本機示範模式';
+          gsBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+        }
+        showToast('已清除 Google Sheet 網址，回復本機示範資料');
+      });
+
+      document.getElementById('syncGoogleSheetBtn').addEventListener('click', () => syncFromGoogleSheet({ silent: false }));
+
+      document.getElementById('quickAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const studentId = document.getElementById('addStudentSelect').value;
+        const student = appData.students.find((s) => s.id === studentId);
+        if (!student) return;
+        const academicYear = document.getElementById('addTermInput').value.trim() || '26/27年度';
+        const parseNumOrNull = (id) => {
+          const val = document.getElementById(id).value.trim();
+          if (val === '') return null;
+          const num = Number(val);
+          return Number.isNaN(num) ? null : num;
+        };
+        const endStr = document.getElementById('addEndurance').value.trim();
+        let shingMunRunSec = null;
+        if (endStr !== '') {
+          const parsedSec = parseTimeToSec(endStr);
+          if (parsedSec === null) { showToast('城門河耐力跑請輸入 mm:ss 格式，例如 14:25'); return; }
+          shingMunRunSec = parsedSec;
+        }
+        student.records.push({
+          term: '上學期', academicYear, isCurrentYear: true,
+          heightCm: parseNumOrNull('addHeight'), weightKg: parseNumOrNull('addWeight'),
+          situp: parseNumOrNull('addSitup'), pushup: parseNumOrNull('addPushup'),
+          broadJump: parseNumOrNull('addJump'), inclinePullup: parseNumOrNull('addPullup'),
+          sitReach: parseNumOrNull('addReach'), shingMunRunSec, run9Min: parseNumOrNull('addRun9Min')
+        });
+        populateStudentAndMetricSelects();
+        renderPersonalView();
+        renderCurrentTop20();
+        if (isPeStaffLoggedIn) renderPeMonitoring();
+        e.target.reset();
+        document.getElementById('addTermInput').value = '26/27年度';
+        showToast(`已為 ${student.name} 新增「${academicYear}」紀錄（含自動 BMI）`);
+      });
+
+      document.getElementById('resetSampleDataBtn').addEventListener('click', () => {
+        appData = createInitialData();
+        populateStudentAndMetricSelects();
+        populateTeacherStudentSelects();
+        renderPersonalView();
+        renderCurrentTop20();
+        renderSchoolRecord();
+        if (isPeStaffLoggedIn) renderPeMonitoring();
+        showToast('已還原預設樣本數據');
+      });
+
+      document.getElementById('copyCsvBtn').addEventListener('click', () => {
+        const text = document.getElementById('csvTemplateBlock').textContent;
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try { document.execCommand('copy'); showToast('已複製 CSV 欄位範本到剪貼簿'); }
+        catch (err) { showToast('未能自動複製，請手動選取複製'); }
+        document.body.removeChild(tempArea);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initNavigation();
+      populateStudentAndMetricSelects();
+      initCurrentTop20Controls();
+      initSchoolRecordControls();
+      initPeMonitoringControls();
+      initTeacherTools();
+
+      document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idInput = document.getElementById('loginStudentIdInput').value.trim().toUpperCase();
+        const pwInput = document.getElementById('loginPasswordInput').value.trim();
+        const matched = appData.students.find((s) => s.id.toUpperCase() === idInput);
+        if (!matched) { showToast('找不到此學生編號，請檢查輸入資料'); return; }
+        const expectedPw = getStudentPassword(matched);
+        if (pwInput !== expectedPw) { showToast('密碼錯誤（首次登入格式為 lmc+出生日期，例如 lmc20120823）'); return; }
+        loggedInStudentId = matched.id;
+        document.getElementById('loginPasswordInput').value = '';
+        renderPersonalView();
+        showToast(`歡迎 ${matched.name}（${matched.id}）登入個人體能紀錄`);
+      });
+
+      document.getElementById('studentLogoutBtn').addEventListener('click', () => {
+        loggedInStudentId = null;
+        document.getElementById('changePasswordForm').classList.add('hidden');
+        renderPersonalView();
+        showToast('已登出學生個人戶口');
+      });
+
+      document.getElementById('openChangePwBtn').addEventListener('click', () => {
+        const pwForm = document.getElementById('changePasswordForm');
+        pwForm.classList.toggle('hidden');
+        document.getElementById('currentPwInput').value = '';
+        document.getElementById('newPwInput').value = '';
+      });
+
+      document.getElementById('cancelChangePwBtn').addEventListener('click', () => {
+        document.getElementById('changePasswordForm').classList.add('hidden');
+      });
+
+      document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const student = appData.students.find((s) => s.id === loggedInStudentId);
+        if (!student) return;
+        const currentPw = document.getElementById('currentPwInput').value.trim();
+        const newPw = document.getElementById('newPwInput').value.trim();
+        if (currentPw !== getStudentPassword(student)) { showToast('現時密碼不正確，未能更改密碼'); return; }
+        if (!/^\d{8}$/.test(newPw)) { showToast('新密碼必須為剛好 8 個數字（0–9）'); return; }
+        student.password = newPw;
+        document.getElementById('changePasswordForm').classList.add('hidden');
+        document.getElementById('currentPwInput').value = '';
+        document.getElementById('newPwInput').value = '';
+        showToast('已成功更改密碼（8 位數字）');
+      });
+
+      document.getElementById('metricSelect').addEventListener('change', (e) => {
+        selectedMetricKey = e.target.value;
+        renderPersonalView();
+      });
+
+      document.getElementById('chartModeLine').addEventListener('click', () => {
+        chartType = 'line';
+        document.getElementById('chartModeLine').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all';
+        document.getElementById('chartModeBar').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        renderPersonalView();
+      });
+
+      document.getElementById('chartModeBar').addEventListener('click', () => {
+        chartType = 'bar';
+        document.getElementById('chartModeBar').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all';
+        document.getElementById('chartModeLine').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        renderPersonalView();
+      });
+
+      renderPersonalView();
+      renderCurrentTop20();
+      renderSchoolRecord();
+
+      if (getSavedGoogleSheetUrl()) {
+        syncFromGoogleSheet({ silent: true });
+      }
+    });
+  </script>
+</body>
+</html>
